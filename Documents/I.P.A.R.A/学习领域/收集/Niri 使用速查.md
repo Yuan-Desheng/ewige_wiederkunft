@@ -62,6 +62,12 @@ cssclasses:
 | `Mod+Shift+E`           | 退出 Niri 回登录界面              |
 | `Mod+Alt+L`             | 锁屏（DMS 锁屏，桌面同主题）           |
 
+**右侧临时记事本（DMS Notepad）**
+
+- **打开**：按 `Mod+Space`（即 `Win+Space`）打开 DMS Spotlight，搜索 `Notepad`，选中标有 **DMS** 的结果并回车。
+- **收起**：记事本有焦点时按 `Esc`。
+- **终端**：运行 `dms ipc call notepad toggle`，同一条命令可以打开或收起。
+
 ### 2. 焦点移动（`Mod` = Super 键）
 
 | 键 | 作用 |
