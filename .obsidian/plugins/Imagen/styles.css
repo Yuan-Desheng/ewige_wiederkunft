@@ -144,8 +144,40 @@
     font-variant-numeric: tabular-nums;
 }
 
-.imagen-size-slider {
+.imagen-toolbar input.imagen-size-slider[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
     width: 72px !important;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.imagen-toolbar input.imagen-size-slider[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border: none;
+    border-radius: 2px;
+    background: var(--slider-track-background, #bdbdbd);
+}
+
+/* (4px 轨道 - 16px 滑块) / 2；覆盖宿主在拖拽时的尺寸和 top 偏移。 */
+.imagen-toolbar input.imagen-size-slider[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    margin: -6px 0 0;
+    top: 0;
+    transform: none;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    border: 2px solid rgba(100, 150, 255, 0.8);
+    transition: box-shadow 0.1s linear, border-color 0.1s linear;
 }
 
 .imagen-size-popup {
@@ -189,17 +221,6 @@
     font-size: 13px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-}
-
-.imagen-toolbar input[type="range"]::-webkit-slider-thumb {
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: white;
-    cursor: pointer;
-    border: 2px solid rgba(100, 150, 255, 0.8);
-    transform: translateY(-2px);
 }
 
 .imagen-text-input {

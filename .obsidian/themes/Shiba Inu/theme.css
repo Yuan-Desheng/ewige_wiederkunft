@@ -537,14 +537,14 @@ body {
 }
 body.theme-light {
   --shib-background-image: var(--shib-background-image-light);
-  --shib-custom-bg-brightness: var(--shib-custom-bg-brightness-light);
+  --shib-custom-bg-brightness: var(--shib-custom-bg-brightness-light, 1);
   --shib-custom-bg-blur: var(--shib-custom-bg-blur-light);
   --shib-custom-bg-card-fg-opacity: var(--shib-custom-bg-card-fg-opacity-light);
   --canvas-color: #c0c0c0 !important;
 }
 body.theme-dark {
   --shib-background-image: var(--shib-background-image-dark);
-  --shib-custom-bg-brightness: var(--shib-custom-bg-brightness-dark);
+  --shib-custom-bg-brightness: var(--shib-custom-bg-brightness-dark, 1);
   --shib-custom-bg-blur: var(--shib-custom-bg-blur-dark);
   --shib-custom-bg-card-fg-opacity: var(--shib-custom-bg-card-fg-opacity-dark);
   --canvas-color: #7e7e7e !important;
