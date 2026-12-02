@@ -18,5 +18,11 @@
   "basesTableCellAlignByBasePath": {},
   "lineLegendPosition": "right-top",
   "barLegendPosition": "right-top",
-  "pieLegendPosition": "right"
+  "pieLegendPosition": "right",
+  "basesFolderFollowEnabled": true,
+  "basesFolderFollowRecursive": true,
+  "kanbanNewNoteTemplateEnabled": false,
+  "kanbanNewNoteTemplatePath": "",
+  "kanbanTemplateFallbackToDefaultCreate": true,
+  "kanbanNewNoteTemplateOverrides": []
 }
