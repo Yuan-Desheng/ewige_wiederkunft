@@ -22,13 +22,32 @@ cssclasses:
 [[笔记抬头模块]]
 ```
 
-关联 [[AI 幼儿园项目]]、[[机智视达办公网络拓扑（现状与改造方案）]] 和 [[NAS SMB 网络磁盘挂载]]。公司 Gitea 连通性最近核对于 2026-12-10。
+关联 [[AI 幼儿园项目]]、[[机智视达办公网络拓扑（现状与改造方案）]] 和 [[NAS SMB 网络磁盘挂载]]。TK-SEA 双账号权限和公司远端最近核对于 2026-12-14。
 
 ### 当前工作目录
 
-- Mac 上的 TK-SEA 工作目录为 `/Users/yuandesheng/code/tk-sea-seller`，使用 macOS 的 `yuandesheng` 账号打开。该目录目前仅所有者可访问，`cuizhanwei` 无法进入。
+- 248 上的 TK-SEA 主仓库为 `/Users/yuandesheng/code/tk-sea-seller`。所有者为 `yuandesheng`，桌面账号 `cuizhanwei` 可直接进入并读写。日常开发可在当前桌面完成。
 - 原 `/Users/cuizhanwei/code/yuandesheng` 已于 2026-11-25 从原路径移出，归档在 `/Users/cuizhanwei/code/.archive/2026-11-25/yuandesheng`。归档包含幼儿园资料库、内层应用库和机器人库。移动后已核对幼儿园资料库仍在 `174e828`，机器人库仍在 `5d84ec6`。
 - 机器人项目在 `/Users/yuandesheng/code/openRobotWholeMachine`，使用 macOS 的 `yuandesheng` 账号打开。它与 TK-SEA 是同级的独立仓库。2026-11-25 通过 Git bundle 对齐到 [Gitea](http://192.168.66.170:39979/yuandesheng/openRobotWholeMachine) 的 `master`（`5d84ec6`），工作区干净，`origin` 指向 Gitea，提交署名为 `yuandesheng <yuandesheng@jizhishida.com>`。该 macOS 账号直连此 Gitea 仓库时仍提示 `Permission denied (publickey)`，配置可用的 Gitea SSH 身份后才能直接拉取或推送。
+
+### TK-SEA 双账号与公司远端（2026-12-14）
+
+- **目录权限**　主仓库和 `.git` 已配置双账号 ACL。用 `cuizhanwei` 在两处创建、读写并清理了临时文件，确认新文件继承双方读写权限。该账号的 Git `safe.directory` 已添加主仓库绝对路径。
+- **远端**　主仓库的 `origin` 指向公司 Gitea，地址为 `ssh://git@192.168.66.170:36731/yuandesheng/tk-sea-seller.git`。原 Codeup 保留为 `codeup`，仅供读取，已禁用向它推送。
+- **身份**　主仓库和 8101 副本均配置了仓库级署名 `yuandesheng <yuandesheng@jizhishida.com>`。在 `cuizhanwei` 会话中，SSH 使用 `~/.ssh/id_ed25519_gitea_yuandesheng_mac`，Gitea 回读身份为 `yuandesheng`。已验证拉取、临时 Git 引用读写和 049 模拟推送。
+- **同步记录**　主仓库 `master` 从 `cd1ab8b8` 快进 327 个提交到 `44318827`，与 Gitea 一致。8101 工作台使用独立源码目录 `/Users/cuizhanwei/Library/Application Support/TK-SEA 8101/source`，049 分支为 `37297977`。运行版本需从工作台和引擎另行核对。
+
+在主仓库核对当前账号、提交署名和分支进度时，可执行以下命令。最后一行依次显示本地领先和落后的提交数。
+
+```bash
+repo=/Users/yuandesheng/code/tk-sea-seller
+id -un
+git -C "$repo" var GIT_AUTHOR_IDENT
+git -C "$repo" remote get-url origin
+git -C "$repo" fetch origin
+git -C "$repo" status --short --branch
+git -C "$repo" rev-list --left-right --count master...origin/master
+```
 
 ### 公司 Gitea 地址与同步故障（2026-12-09 至 10）
 
@@ -133,3 +152,54 @@ git -C "$repo" status --short --branch
 - `cuizhanwei` 在原目录成功执行 `git pull --ff-only`，并完成临时 Git 引用的创建和删除。
 - 两个账号分别确认可以写入对方新建的文件，完成后清理了验证文件。
 - 原目录的 `master` 与 `origin/master` 同步在 `77614ed`，工作区干净。Mac Codex 界面里的提交待下次实际编辑时验证。
+
+### TK-SEA 的 Codex Git 权限排查（2026-11-27 历史记录）
+
+以下记录保留当时的排查过程。2026-12-14 已完成双账号授权和远端切换，日常操作见上方「TK-SEA 双账号与公司远端」。
+
+- 原仓库 `/Users/yuandesheng/code/tk-sea-seller` 目录模式为 `700`，所有者是 `yuandesheng`。Codex 的命令以 `cuizhanwei` 运行时，在原目录启动 shell 即报 `Permission denied`。从 `/private/tmp` 用 `git -C` 指向原目录，或审批后在沙箱外执行，仍无法进入。
+- 同项目的「启动原生工作台和专用 Chrome」对话在 `/private/tmp/tksea-043-dev.NnDXbW` 执行 Git。这个工作树由 `cuizhanwei` 持有，公共 Git 目录为 `/private/tmp/tksea-043-origin.b001rE/.git`，`origin` 指向 Codeup。对话记录确认 `git fetch origin` 成功，随后把提交 `a6bd4fc9` 推送到了 `codex/tksea-20261118-043-batch-parity`。临时路径以成功命令记录中的 `cwd` 为准。
+
+#### 下次先确认用户、执行目录和远端
+
+如果 Codex 在目标目录无法启动命令，从 `/private/tmp` 等可进入的目录执行下面的检查。也可以把 `repo` 换成另一个对话成功运行 Git 的目录。
+
+```bash
+repo=/Users/yuandesheng/code/tk-sea-seller
+id -un
+ls -lde "$repo"
+git -C "$repo" rev-parse --show-toplevel --git-common-dir
+git -C "$repo" remote get-url origin
+```
+
+- `cannot change to ...: Permission denied` 是 macOS 目录访问问题。必须用原仓库时，从 `yuandesheng` 的会话运行，或由仓库所有者向指定账号授予 ACL。执行 `git fetch` 还需要写入 Git 元数据。
+- `detected dubious ownership` 是 Git 的仓库所有权检查。确认信任仓库后，可用 `git -c safe.directory="$repo" -C "$repo" rev-parse --git-dir` 验证单次信任设置。持续共用时参见上面的 Obsidian 双账号方案。SSH 返回 `Permission denied (publickey)` 时，应检查连接该远端所用的 SSH 身份。 [Git safe.directory 文档](https://git-scm.com/docs/git-config#Documentation/git-config.txt-safedirectory)
+- 如果任务允许使用副本，先核对其 `origin`，再在当前用户拥有的副本里运行 Git。本次只确认了临时副本指向 Codeup，原仓库的 `origin` 尚待核实。
+
+#### 通过本机 Codeup 副本读取邮件和时间线（2026-11-27）
+
+原仓库仍无法由 `cuizhanwei` 访问。本次改用本机已有的 `/private/tmp/tksea-043-origin.b001rE`，先核对该副本的 `origin` 指向 Codeup，再执行 `git fetch origin`。成功读取时，`origin/master` 的完整 SHA 为 `b286a0114a59ebca2d68b8ff670848d19ce0f1af`，正是待核对的 `b286a011`。
+
+以下命令可在该副本仍存在时复用。先固定获取后的 SHA 并检查提交包含关系，再从同一 SHA 读取两封邮件和 README 的 11 月 17 日、11 月 23 日时间线。`core.quotepath=false` 让 `ls-tree` 输出不加引号的中文路径，便于按文件名前缀匹配。
+
+```bash
+(
+  set -euo pipefail
+  repo=/private/tmp/tksea-043-origin.b001rE
+  git -C "$repo" remote get-url origin
+  git -C "$repo" fetch origin
+  sha=$(git -C "$repo" rev-parse --verify 'origin/master^{commit}')
+  printf '读取的提交 SHA = %s\n' "$sha"
+  git -C "$repo" merge-base --is-ancestor b286a011 "$sha"
+
+  for prefix in 1794901433 1795441307; do
+    email_path=$(git -c core.quotepath=false -C "$repo" ls-tree -r --name-only "$sha" -- email/ |
+      grep -E "^email/${prefix}")
+    git --no-pager -C "$repo" show "$sha:$email_path"
+  done
+
+  git --no-pager -C "$repo" show "$sha:README.md" | grep -n -E '^\| 11-(17|23) \|'
+)
+```
+
+两封邮件及 README 第 21、22 行均已读到。Codeup `master` 的 `b286a011` 是任务 047 的合并提交，经 `merge-base --is-ancestor b9a049e9` 确认已包含邮件里的评审提交。本次仅更新副本的 Git 远端跟踪引用并读取提交内容，工作树未改动。
