@@ -44,6 +44,17 @@ cssclasses:
 - **Mac 系统权限**。在 **System Settings → Privacy & Security** 中，给 RustDesk 开启 **Accessibility** 和 **Screen & System Audio Recording**。前者用于键鼠控制，后者用于显示远端画面。找不到 RustDesk 时，在对应权限页添加 `/Applications/RustDesk.app`。如果系统提示退出并重新打开，按提示操作后再连。 [RustDesk macOS 权限指南](https://rustdesk.com/docs/en/client/mac/)
 - **RustDesk 剪贴板权限**。在 Mac 的 RustDesk 中打开 **Settings → Security → Permissions**，确认 **Enable clipboard** 已开启。Ubuntu 远控窗口的 **Disable clipboard** 保持未勾选。先复制一段中文和多行代码，在另一端用 **Edit → Paste** 粘贴，再反向测试。单独验证图片剪贴板和文件复制粘贴，文件也可以通过 **File Transfer** 或 SFTP 传送。 [RustDesk 剪贴板和文件传输设置](https://rustdesk.com/docs/en/self-host/client-configuration/advanced-settings/)
 
+#### 字母键触发快捷键或无法复制粘贴
+
+适用于 Ubuntu（Niri / Wayland）使用 RustDesk 1.5.3 控制 MacBook 时，鼠标仍能操作，但单按字母会选中项目、切换应用或触发其他快捷键。这个现象可能是修饰键的松开事件丢失。 [RustDesk 修饰键问题记录](https://github.com/rustdesk/rustdesk/discussions/15084)
+
+1. **先释放修饰键**。用鼠标点一下远控画面里的输入框，分别按下并松开 `Ctrl`、`Alt`、`Win` 和 `Shift`，一次只按一个键。随后单按几个字母，检查输入框里是否出现对应文字。
+2. **用两端各自的复制粘贴键**。远控窗口顶部工具栏的键盘与鼠标菜单保留 **1:1 传输**，让 **交换 Control 键和 Command 键** 保持关闭。在 Ubuntu 本机用 `Ctrl+C` / `Ctrl+V`。在远控窗口操作 Mac 时，用同一块键盘的 `Win+C` / `Win+V`，对应 Mac 的 `⌘C` / `⌘V`。如果 `Win+V` 打开了 Ubuntu 的剪贴板历史，先点击远控画面再试，也可直接用 Mac 应用的 **Edit → Paste** 或输入框右键菜单里的 **Paste**。
+3. **验证剪贴板同步**。连接后在 Ubuntu 重新复制一段短文本，切到 Mac 输入框粘贴。再在 Mac 复制另一段短文本，回 Ubuntu 粘贴核对。若 Mac 菜单和快捷键都取不到新内容，检查 Mac 的 **Enable clipboard** 已开启、Ubuntu 会话的 **Disable clipboard** 未勾选。
+4. **仍有异常就重连**。关闭当前 MacBook 远控窗口，从 RustDesk 收藏或应用菜单的 **Mac（局域网）** 连回同一台设备。在 Mac 的 Spotlight 或文本编辑器里试打几个字母，然后重新复制短文本，按上一条双向复测。
+
+**只有 Mac 版 ChatGPT／Codex 输入框粘贴无反应时**，先点击输入框，再点 Mac 顶部菜单的 **Edit → Paste and Match Style**，也可按 `Win+Shift+V`。2026-12-07 在 Control／Command 交换关闭的情况下，实测这两种方式都能把 Ubuntu 剪贴板里的带格式文本以目标样式插入输入框，`Win+V` 粘贴纯文本也通过。
+
 ### 配置复现
 
 #### WireGuard 连接
@@ -114,7 +125,8 @@ ip -4 route show dev wgmac-lan
 | Intel iMac 的 RustDesk 端口拒绝连接 | 检查 iMac 上的 RustDesk 是否运行、是否开启 **Enable direct IP access**，再复测 `21118`。 |
 | 登录错误「你的 IP 已被对方阻止」 | 检查当前会话标题。发现页卡片底部如果显示数字 ID，连接可能会走公共中继。本次日志确认了中继来源触发白名单。关闭报错标签，使用目标机的 WireGuard 地址或应用图标里的局域网入口。 |
 | 能看到画面，但无法操作键鼠 | 在 Mac 的 **Accessibility** 开启 RustDesk，并确认本次会话允许键盘和鼠标。已可通过 ToDesk 或现场操作时，从那里进入 Mac 的系统设置。 |
-| 两台电脑能操作，文字无法粘贴 | 排查 Mac 的 **Enable clipboard** 和 Ubuntu 会话的 **Disable clipboard**，双向分别测试。 |
+| 单按字母会选中项目、切换应用或触发快捷键 | 按 [[#字母键触发快捷键或无法复制粘贴]] 释放修饰键，检查键盘映射，必要时重连。 |
+| 两台电脑能操作，文字无法粘贴 | Ubuntu 本机用 `Ctrl+C` / `Ctrl+V`，远控 Mac 用 `Win+C` / `Win+V`。按 [[#字母键触发快捷键或无法复制粘贴]] 用 Mac 应用菜单复测并检查剪贴板权限。 |
 | 最近记录出现两张相同设备卡片 | 同一个地址写成 `MAC_WG_IP` 或 `MAC_WG_IP:21118` 会留下两条记录。保留常用那条，从另一张卡片的 **⋮ → 删除** 清理重复记录。 |
 | Mac 重启后远控不可用 | 分别检查 WireGuard 和 RustDesk。当前只配置了 WireGuard 开机启动，RustDesk 后台服务和整机重启后的远控待验收。 |
 
@@ -132,6 +144,7 @@ nc -vz -w 3 "$TARGET_WG_IP" 21118
 - [x] Windows 11 局域网直连通过密码登录，主控机收到桌面画面。
 - [x] 三台机器均已设置 RustDesk 固定密码，Mac SFTP 上传和下载已往返比对。
 - [x] 2026-11-27，Ubuntu 使用固定密码直连 Intel iMac，收到远程桌面画面。Ubuntu 与 iMac 的文字剪贴板双向实测通过，中文和换行均正常。
+- [x] 2026-12-07，Ubuntu 控制 MacBook 时出现字母触发快捷键。重连后在 Mac Spotlight 验证了普通字母输入。同日关闭 Control / Command 交换后再次复测，Ubuntu 复制的纯文本能用 `Win+V` 粘贴到 Mac，在 Mac 用 `Win+C` 复制的纯文本也能回到 Ubuntu。
 - [ ] 在 Ubuntu 24.04 的 Wayland 共享提示中选择屏幕，验收远程画面与键鼠。
 - [ ] 验证其余设备的双向文字剪贴板，并测试 RustDesk 文件传输、外网断开时的新建连接，以及锁屏和重启后的重连。
 

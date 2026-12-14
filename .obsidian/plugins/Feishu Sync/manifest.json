@@ -1,0 +1,10 @@
+{
+  "id": "feishu-sync",
+  "name": "Feishu Sync",
+  "version": "0.3.2",
+  "minAppVersion": "1.5.0",
+  "description": "Feishu Sync插件用于obsidian与飞书双向同步，借助飞书可以将笔记分享给其他人，也可以用于多人协作编辑等用途，如果没有此方面的需求，可以关闭或卸载此插件",
+  "author": "ytmaps_鱼先生",
+  "authorUrl": "https://space.bilibili.com/2035394961",
+  "isDesktopOnly": false
+}

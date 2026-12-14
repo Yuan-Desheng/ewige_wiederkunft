@@ -1,0 +1,1760 @@
+/* ============================================================
+   Edge Recall  - 复习卡片 Gutter 样式
+   ============================================================ */
+
+/* 自定义 Gutter 通道（左侧 10px 预留给当前复习卡 > 指示） */
+.markdown-source-view.mod-cm6.is-live-preview .gutter {
+    width: 12px !important;
+    min-width: 12px !important;
+    margin-left: 10px;
+    overflow: visible;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-gutter.gutter {
+    overflow: visible;
+}
+
+.ba-table-cell-editor .cm-gutters {
+    display: none !important;
+}
+
+/* Gutter Marker 基础 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker {
+    width: 8px;
+    height: 100%;
+    min-height: 1.4em;
+    margin: 0 auto;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-divider:hover {
+    opacity: 0.7;
+}
+
+/* 问题区域 - 实心色条 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-question {
+    opacity: 0.3;
+    background: repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(255, 255, 255, 0.25) 2px,rgba(255, 255, 255, 0.15) 4px);
+}
+
+/* 分割行 - 加宽 + 高亮横线视觉 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-divider {
+    opacity: 1;
+    border-radius: 2px;
+}
+
+/* 答案区域 - 半透明条纹 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-answer {
+    opacity: 0.3;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.15) 2px,
+        rgba(255, 255, 255, 0.15) 4px
+    );
+}
+
+/* 空行添加分割线图标 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-add-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 100%;
+    min-height: 1.4em;
+    opacity: 0;
+    color: var(--text-faint);
+    background: none;
+    transition: opacity 0.15s ease;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-active + .cm-gutters .gutter-marker.ba-add-divider,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-add-divider {
+    opacity: 0.5;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-add-divider:hover {
+    opacity: 1;
+    color: var(--interactive-accent);
+}
+
+.modal.ba-gutter-custom-action-modal {
+    width: min(640px, calc(100vw - 32px));
+    max-width: 640px;
+}
+
+.ba-gutter-custom-action-modal .modal-content {
+    padding-bottom: 0;
+}
+
+.ba-gutter-custom-intro {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+}
+
+.ba-gutter-custom-section {
+    margin-bottom: 16px;
+    padding: 4px 18px;
+}
+
+.ba-gutter-custom-section > h3 {
+    margin: 12px 0 6px;
+    font-size: var(--font-ui-medium);
+}
+
+.ba-gutter-custom-section .setting-item:last-child {
+    border-bottom: 0;
+}
+
+.ba-gutter-custom-form .setting-item-info {
+    flex: 1 1 210px;
+}
+
+.ba-gutter-custom-form .setting-item-control {
+    flex: 0 1 300px;
+    min-width: 220px;
+}
+
+.ba-gutter-custom-name-input,
+.ba-gutter-custom-form select,
+.ba-gutter-command-picker-button {
+    width: 100%;
+}
+
+.ba-gutter-command-picker-button {
+    min-height: var(--input-height);
+    overflow: hidden;
+    justify-content: flex-start;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ba-gutter-custom-text-setting {
+    align-items: flex-start;
+}
+
+.ba-gutter-custom-text-setting .setting-item-control {
+    width: 100%;
+}
+
+.ba-gutter-custom-textarea {
+    width: 100%;
+    min-width: 0;
+    resize: vertical;
+}
+
+.ba-gutter-custom-footer {
+    margin-top: 4px;
+    padding-top: 0;
+}
+
+.ba-gutter-command-suggestion-id {
+    margin-top: 2px;
+    color: var(--text-faint);
+    font-size: var(--font-ui-smaller);
+}
+
+@media (max-width: 600px) {
+    .modal.ba-gutter-custom-action-modal {
+        width: calc(100vw - 20px);
+    }
+
+    .ba-gutter-custom-section {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .ba-gutter-custom-form .setting-item {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ba-gutter-custom-form .setting-item-info,
+    .ba-gutter-custom-form .setting-item-control {
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* 状态颜色：较难 - 橙色 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-status-hard {
+    --ba-gutter-marker-color: #ffa94d;
+    background-color: #ffa94d;
+}
+
+/* 状态颜色：记得 - 蓝色 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-status-good {
+    --ba-gutter-marker-color: #4a9eff;
+    background-color: #4a9eff;
+}
+
+/* 状态颜色：简单 - 绿色 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-status-easy {
+    --ba-gutter-marker-color: #51cf66;
+    background-color: #51cf66;
+}
+
+/* 状态颜色：已掌握 - 灰色 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-status-mastered {
+    --ba-gutter-marker-color: #9b9b9b;
+    background-color: #9b9b9b;
+
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-review-current-divider {
+    --ba-gutter-marker-color: #ff00ff8f;
+    background-color: #ff00ff8f !important;
+    opacity: 1;
+}
+
+/* Gutter 外观只绘制在固定的 8px marker 内，不改变命中区域。 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-thin-dot,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-capsule,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-minimal-dot {
+    position: relative;
+    background: none !important;
+    border-radius: 0;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-thin-dot::before,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-capsule::before,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-minimal-dot::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: block;
+    background-color: var(--ba-gutter-marker-color, var(--text-faint));
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* 细线圆点：题目和答案用细线连接，分隔行显示圆形节点。 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-thin-dot.ba-question::before,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-thin-dot.ba-answer::before {
+    top: 0;
+    width: 2px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-thin-dot.ba-divider::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* 胶囊节点：细线连接，中间以更醒目的竖向胶囊分隔。 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-capsule.ba-question::before,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-capsule.ba-answer::before {
+    top: 0;
+    width: 2px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-capsule.ba-divider::before {
+    width: 6px;
+    height: min(16px, 100%);
+    border-radius: 999px;
+}
+
+/* 极简状态点：每行只保留状态点，分隔行的节点稍大。 */
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-minimal-dot.ba-question::before,
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-minimal-dot.ba-answer::before {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .gutter-marker.ba-marker-style-minimal-dot.ba-divider::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+/* > 显示在 gutter 左侧 10px 留白内 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-gutter.gutter .cm-gutterElement.ba-review-current-divider-line,
+.markdown-source-view.mod-cm6.is-live-preview .cm-gutter.gutter .cm-gutterElement:has(.ba-review-current-divider) {
+    position: relative;
+    overflow: visible;
+    padding-top: 0 !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-gutter.gutter .cm-gutterElement.ba-review-current-divider-line::before,
+.markdown-source-view.mod-cm6.is-live-preview .cm-gutter.gutter .cm-gutterElement:has(.ba-review-current-divider)::before {
+    content: '>';
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    width: 10px;
+    height: 1em;
+    margin-top: -0.5em;
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1em;
+    text-align: center;
+    color: #e040e0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.markdown-source-view.mod-cm6:not(.is-live-preview) .cm-gutter.gutter {
+    display: none !important;
+}
+
+.markdown-source-view.mod-cm6:not(.is-live-preview) .gutter-marker {
+    display: none !important;
+}
+
+/* ============================================================
+   分割线样式（独立于答案遮罩，由设置控制）
+   所有样式共用基础：隐藏原文内容，显示装饰性分割线
+   ============================================================ */
+
+/* 分割线基础样式 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-solid,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-dashed,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-dotted,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-double,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-fade {
+    position: relative;
+    color: transparent !important;
+    user-select: none;
+    min-height: 1.4em;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-solid > *,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-dashed > *,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-dotted > *,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-double > *,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-fade > * {
+    visibility: hidden;
+}
+
+/* 实时预览中的分隔行由原子 Widget 接管，真实元数据不可获得光标。 */
+.markdown-source-view.mod-cm6.is-live-preview .ba-divider-protected-widget {
+    display: inline-block;
+    width: 100%;
+    min-height: 1.4em;
+    visibility: visible !important;
+    cursor: default;
+    user-select: none;
+}
+
+/* 实线 ─────────── */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-solid::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--text-faint);
+    pointer-events: none;
+}
+
+/* 虚线 - - - - - - */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-dashed::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 0;
+    border-top: 1px dashed var(--text-faint);
+    pointer-events: none;
+}
+
+/* 点线 ··········· */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-dotted::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 0;
+    border-top: 1px dotted var(--text-faint);
+    pointer-events: none;
+}
+
+/* 双线 ═══════════ */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-double::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 0;
+    border-top: 3px double var(--text-faint);
+    pointer-events: none;
+}
+
+/* 渐隐 ——     —— */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.divider-fade::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--text-faint) 20%,
+        var(--text-faint) 80%,
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* ============================================================
+   答案遮罩样式 - 隐藏答案行（.cm-line 内的文本/标题等）
+   Decoration.line() 会将 class 添加到 .cm-line 元素本身
+   ============================================================ */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.masked-line {
+    position: relative;
+    cursor: pointer;
+    filter: blur(10px);
+    user-select: none;
+    transition: filter 0.2s ease;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.masked-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(var(--background-primary-rgb), 0.3);
+    pointer-events: none;
+    border-radius: 3px;
+    filter: none;
+    z-index: 100;
+}
+
+/* ============================================================
+   块级遮罩样式 - 隐藏渲染块（dataview、callout、嵌入等）
+   ViewPlugin 动态添加此 class 到 .cm-embed-block 元素
+   ============================================================ */
+.masked-block {
+    position: relative;
+    cursor: pointer;
+    filter: blur(5px);
+    user-select: none;
+    transition: filter 0.2s ease;
+    overflow: hidden;
+}
+
+.masked-block::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(var(--background-primary-rgb), 0.3);
+    pointer-events: none;
+    border-radius: 3px;
+    z-index: 100;
+}
+
+.markdown-source-view.mod-cm6 img.masked-block.ba-masked-image {
+    filter: blur(20px) brightness(0.72);
+    opacity: 0.9;
+    transition:
+        filter 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.markdown-source-view.mod-cm6 img.masked-block.ba-masked-image::after {
+    display: none;
+}
+
+
+/* ============================================================
+   复习面板 Dashboard
+   ============================================================ */
+.modal-content.dashboard,
+.ba-review-sidebar,
+.review-session .modal-content {
+    --ba-panel-bg: color-mix(in srgb, var(--background-secondary) 82%, transparent);
+    --ba-panel-bg-hover: color-mix(in srgb, var(--background-secondary-alt) 84%, transparent);
+    --ba-panel-border: color-mix(in srgb, var(--background-modifier-border) 78%, transparent);
+    --ba-panel-border-strong: color-mix(in srgb, var(--background-modifier-border-hover) 88%, transparent);
+    --ba-panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    --ba-panel-radius: 14px;
+}
+
+.dashboard {
+    max-width: 560px;
+    padding: 2px;
+}
+
+.ba-review-sidebar {
+    padding: 14px 12px 18px;
+}
+
+.ba-review-sidebar-header {
+    margin-bottom: 12px;
+}
+
+.ba-review-sidebar-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px;
+}
+
+.ba-review-sidebar-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.ba-review-sidebar-add-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 8px;
+    color: var(--text-muted);
+    background: transparent !important;
+    border: 1px dashed #80808066;
+    box-shadow: none !important;
+}
+
+.ba-review-sidebar-add-btn:hover {
+    color: var(--text-accent);
+}
+
+.ba-review-sidebar-subtitle {
+    margin: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* 今日起未来 30 天复习计划热力图 */
+.ba-review-heatmap {
+    margin: 0 10px 12px;
+    padding-top: 2px;
+}
+
+.ba-review-heatmap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 16px;
+    margin-bottom: 7px;
+}
+
+.ba-review-heatmap-title {
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-faint);
+}
+
+.ba-review-heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+}
+
+.ba-review-heatmap-day {
+    aspect-ratio: 1;
+    min-width: 0;
+    border-radius: 5px;
+    position: relative;
+    container-type: inline-size;
+}
+
+.ba-review-heatmap-day {
+    cursor: default;
+    outline: none;
+}
+
+.ba-review-heatmap-day[data-heat-level="0"] {
+    background: var(--background-modifier-hover);
+    border-color: color-mix(in srgb, var(--background-modifier-border) 40%, transparent);
+}
+
+.ba-review-heatmap-day[data-heat-level="1"],
+.ba-review-heatmap-legend-cell[data-heat-level="1"] {
+    background: color-mix(in srgb, var(--interactive-accent) 22%, var(--background-primary));
+}
+
+.ba-review-heatmap-day[data-heat-level="2"],
+.ba-review-heatmap-legend-cell[data-heat-level="2"] {
+    background: color-mix(in srgb, var(--interactive-accent) 40%, var(--background-primary));
+}
+
+.ba-review-heatmap-day[data-heat-level="3"],
+.ba-review-heatmap-legend-cell[data-heat-level="3"] {
+    background: color-mix(in srgb, var(--interactive-accent) 58%, var(--background-primary));
+}
+
+.ba-review-heatmap-day[data-heat-level="4"],
+.ba-review-heatmap-legend-cell[data-heat-level="4"] {
+    background: color-mix(in srgb, var(--interactive-accent) 76%, var(--background-primary));
+}
+
+.ba-review-heatmap-day[data-heat-level="5"],
+.ba-review-heatmap-legend-cell[data-heat-level="5"] {
+    background: var(--interactive-accent);
+}
+
+.ba-review-heatmap-day:hover,
+.ba-review-heatmap-day:focus-visible {
+    border-color: color-mix(in srgb, var(--text-normal) 72%, transparent);
+}
+
+
+
+.ba-review-heatmap-day.is-over-capacity {
+    cursor: pointer;
+}
+
+.ba-review-heatmap-day.is-over-capacity::after {
+    content: "!";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60cqi;
+    line-height: 1;
+    text-align: center;
+    pointer-events: none;
+}
+
+.ba-review-heatmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    min-height: 10px;
+    margin: 0;
+    font-size: 9px;
+    color: var(--text-faint);
+}
+
+.ba-review-heatmap-legend-cell {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.ba-review-heatmap-tooltip {
+    position: fixed;
+    z-index: 10000;
+    min-width: 150px;
+    max-width: min(240px, calc(100vw - 16px));
+    padding: 8px 10px;
+    border: 1px solid var(--background-modifier-border-hover);
+    border-radius: 6px;
+    color: var(--text-normal);
+    background: var(--background-primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    font-size: 11px;
+    line-height: 1.55;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.ba-review-heatmap-tooltip-date {
+    margin-bottom: 2px;
+    font-weight: 650;
+}
+
+.ba-review-heatmap-tooltip-excess {
+    margin-top: 2px;
+    font-weight: 650;
+    color: var(--text-warning, #d97706);
+}
+
+/* 热力图自动均衡 Popover */
+.ba-review-plan-popover {
+    position: fixed;
+    z-index: 10000;
+    padding: 10px;
+    border: 1px solid var(--background-modifier-border-hover);
+    border-radius: 7px;
+    background: var(--background-primary);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    color: var(--text-normal);
+}
+
+.ba-review-plan-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ba-review-plan-popover-title {
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.ba-review-plan-popover-close {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 5px;
+    color: var(--text-muted);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.ba-review-plan-popover-summary {
+    margin-top: 5px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    font-size: 10px;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+.ba-review-plan-popover-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 7px;
+}
+
+.ba-review-plan-popover-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.ba-review-plan-popover-row span {
+    font-weight: 650;
+    color: var(--text-accent);
+}
+
+.ba-review-plan-popover-warning {
+    font-size: 10px;
+    line-height: 1.45;
+    color: var(--text-warning, #d97706);
+}
+
+.ba-review-plan-popover-confirm {
+    width: 100%;
+    min-height: 28px;
+    margin-top: 9px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    box-shadow: none !important;
+}
+
+.ba-group-review-btn.ba-review-status-btn {
+    height: 10px;
+    justify-content: center;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.status-bar .ba-global-statusbar {
+    display: flex;
+    align-items: center;
+}
+
+
+
+.status-bar .ba-global-statusbar .ba-review-status-btn {
+    min-width: auto;
+    min-height: 24px;
+    font-size: 12px;
+}
+
+.status-bar .ba-global-statusbar .ba-review-side-nav-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+}
+
+.view-actions .ba-mobile-review-actions {
+    display: flex;
+    align-items: center;
+    margin-right: 6px;
+}
+
+
+
+.view-actions .ba-mobile-review-actions .ba-review-status-btn {
+    min-width: auto;
+    padding: 0 8px;
+    min-height: 24px;
+    font-size: 12px;
+}
+
+.view-actions .ba-mobile-review-actions .ba-review-side-nav-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+}
+
+.dashboard h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+
+.ba-dashboard-summary-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ba-review-title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ba-review-title-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ba-group-delete-btn {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 6px;
+    color: var(--text-faint);
+    background: transparent !important;
+    border: 1px dashed color-mix(in srgb, var(--background-modifier-border) 88%, transparent);
+    box-shadow: none !important;
+    flex-shrink: 0;
+}
+
+.ba-group-delete-btn.is-pending {
+    width: auto;
+    min-width: 44px;
+    padding: 0 6px;
+    color: var(--text-error);
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--text-error) 45%, transparent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ba-group-delete-btn:hover {
+    color: var(--text-error);
+    border-color: color-mix(in srgb, var(--text-error) 45%, transparent);
+}
+
+.ba-dashboard-summary-stats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.ba-dashboard-summary-stats span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--background-primary) 26%, transparent);
+    border: 1px solid color-mix(in srgb, var(--background-modifier-border) 54%, transparent);
+}
+
+.ba-summary-total {
+    display: block;
+    width: 200px;
+    min-width: 150px;
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--text-normal);
+}
+
+.ba-dashboard-review-btn {
+    flex: 0 0 auto;
+    min-width: fit-content;
+    padding: 0 14px;
+    white-space: nowrap;
+}
+
+.ba-dashboard-divider {
+    height: 1px;
+    margin: 10px 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, var(--background-modifier-border) 88%, transparent) 12%,
+        color-mix(in srgb, var(--background-modifier-border) 88%, transparent) 88%,
+        transparent
+    );
+    opacity: 0.9;
+}
+
+.ba-summary-hard,
+.ba-stat-hard { color: #e18b2d; }
+
+.ba-summary-good,
+.ba-stat-good { color: #2f84ec; }
+
+.ba-summary-easy,
+.ba-stat-easy,
+.ba-group-done { color: #2ea85d; }
+
+.ba-summary-mastered,
+.ba-stat-mastered { color: #8b929d; }
+
+.ba-summary-due,
+.ba-stat-due { color: #df5e5e; }
+
+.ba-review-all-btn {
+    width: 100%;
+    min-height: 40px;
+    margin: 0 0 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.ba-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ba-review-sidebar-list {
+    gap: 6px;
+    container-type: inline-size;
+}
+
+.ba-group-row,.ba-dashboard-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: var(--radius-m);
+    margin-bottom: 10px;
+    border: 0.5px solid var(--background-modifier-border-focus);
+}
+
+.ba-group-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ba-group-name {
+    display: block;
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.25;
+}
+
+.ba-group-name.is-editable {
+    cursor: text;
+}
+
+.ba-group-name.is-editable:hover {
+    color: var(--text-accent);
+}
+
+.ba-group-name-input {
+    width: 100px;
+    min-width: 100px;
+    max-width: 140px;
+    padding: 0 4px;
+    margin: 0;
+    font: inherit;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--text-normal);
+    background: var(--background-modifier-form-field);
+    border: 1px solid var(--background-modifier-border-focus);
+    border-radius: var(--radius-s);
+    box-sizing: border-box;
+}
+
+.ba-group-stats {
+    margin-top: 2px;
+}
+
+
+.ba-group-review-btn,.ba-review-side-nav-btn {
+    background: transparent !important;
+    cursor: pointer;
+    padding: 0;
+}
+
+.ba-review-nav-group {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ba-review-start-btn {
+    box-shadow: none !important;
+    padding: 0 ;
+    min-width: 0;
+    min-height: 22px;
+    padding: 0 5px;
+    border-radius: 5px;
+    font-size: 10px;
+    white-space: nowrap;
+    height: 20px;
+    color: var(--text-muted) !important;
+    background: var(--interactive-normal) !important;
+}
+
+
+.ba-review-side-nav-btn.is-disabled,
+.ba-group-review-btn.is-disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.ba-group-done {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding:12px;
+}
+
+/* 复习侧栏分组：单行工具栏布局 */
+.ba-review-sidebar-list .ba-group-row {
+    min-height: 44px;
+    margin-bottom: 0;
+    padding: 7px 8px;
+    gap: 0;
+    border-radius: var(--radius-m);
+    box-shadow: none;
+}
+
+.ba-review-sidebar-list .ba-group-info {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) max-content auto;
+    grid-template-areas: "remove name stats nav";
+    align-items: center;
+    gap: 5px;
+}
+
+.ba-review-sidebar-list .ba-review-title-bar,
+.ba-review-sidebar-list .ba-review-title-main {
+    display: contents;
+}
+
+.ba-review-sidebar-list .ba-group-delete-btn {
+    grid-area: remove;
+}
+
+.ba-review-sidebar-list .ba-group-name,
+.ba-review-sidebar-list .ba-group-name-input {
+    grid-area: name;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+}
+
+.ba-review-sidebar-list .ba-group-name {
+    text-overflow: ellipsis;
+}
+
+.ba-review-sidebar-list .ba-group-stats {
+    grid-area: stats;
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: max-content;
+    margin: 0;
+    overflow: visible;
+    white-space: nowrap;
+}
+
+.ba-review-sidebar-list .ba-chart-legend-item {
+    flex: 0 0 auto;
+    gap: 2px;
+}
+
+.ba-review-sidebar-list .ba-chart-legend-item > span:nth-child(2) {
+    display: none;
+}
+
+.ba-review-sidebar-list .ba-chart-legend-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+.ba-review-sidebar-list .ba-chart-dot-mastered {
+    background: #8b929d;
+}
+
+.ba-review-sidebar-list .ba-group-stat-count {
+    font-size: 10px;
+    line-height: 1;
+}
+
+.ba-review-sidebar-list .ba-review-nav-group,
+.ba-review-sidebar-list .ba-group-done {
+    grid-area: nav;
+    width: 80px;
+    display: flex;
+    justify-content: center;
+}
+
+.ba-review-sidebar-list .ba-review-nav-group {
+    gap: 0;
+    justify-content: flex-end;
+}
+
+.ba-review-sidebar-list .ba-review-side-nav-btn {
+    width: 18px;
+    height: 22px;
+    padding: 0;
+}
+
+.ba-review-sidebar-list .ba-review-side-nav-btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+.ba-review-sidebar-list .ba-review-start-btn {
+    min-width: 0;
+    min-height: 22px;
+    padding: 0 5px;
+    border-radius: 5px;
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--text-muted) !important;
+    background: var(--interactive-normal) !important;s
+    height: 20px;
+}
+
+.ba-review-sidebar-list .ba-group-done {
+    padding: 0;
+    font-size: 10px;
+}
+
+.dashboard .empty,
+.ba-review-sidebar .empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 30px 18px;
+    line-height: 1.7;
+    background: var(--ba-panel-bg);
+    border: 1px dashed var(--ba-panel-border);
+    border-radius: var(--ba-panel-radius);
+}
+
+/* ============================================================
+   复习会话 Session
+   ============================================================ */
+.review-session .modal-content {
+    max-width: 620px;
+    padding: 4px;
+}
+
+.ba-review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    background:transparent;
+}
+
+.ba-review-back-btn {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+}
+
+.ba-review-back-btn:hover,.ba-review-nav-btn:hover {
+    color: var(--text-accent);
+}
+
+.ba-review-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.ba-review-nav-btn {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 8px;
+}
+
+.ba-review-nav-btn:hover:not(.is-disabled) {
+    color: var(--text-normal);
+    background: color-mix(in srgb, var(--background-primary) 32%, transparent);
+}
+
+.ba-review-nav-btn.is-disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.ba-review-progress {
+    font-variant-numeric: tabular-nums;
+    min-width: 4.4em;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--text-normal);
+}
+
+.ba-review-group-label {
+    font-weight: 650;
+    padding-right: 8px;
+}
+
+.ba-review-file {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+    padding: 0 2px;
+    word-break: break-all;
+    line-height: 1.45;
+}
+
+.ba-review-question,
+.ba-review-answer {
+    margin-bottom: 12px;
+}
+
+.ba-review-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+}
+
+.ba-review-content {
+    background:rgba(255, 255, 255, 0.1);
+    padding: 14px 15px;
+    border-radius: 12px;
+    box-shadow: var(--ba-panel-shadow);
+    font-size: 14px;
+    line-height: 1.68;
+}
+
+.ba-review-content > *:first-child {
+    margin-top: 0;
+}
+
+.ba-review-content > *:last-child {
+    margin-bottom: 0;
+}
+
+.ba-review-hidden-hint {
+    padding: 24px 18px;
+    text-align: center;
+    color: var(--text-faint);
+    background:rgba(255, 255, 255, 0.1);
+    border: 1px dashed var(--ba-panel-border);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ba-review-show-btn {
+    width: 100%;
+    min-height: 40px;
+    margin: 4px 0 0;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.ba-review-actions {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-top: 4px;
+}
+
+.ba-review-rating-bar {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 0;
+}
+
+.ba-rate-btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease,
+        filter 0.15s ease;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ba-rate-hint {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.88;
+}
+
+
+.ba-rate-hard {
+    background: linear-gradient(180deg, #f0a24e, #d9892c);
+    color: #fff !important;
+}
+
+.ba-rate-good {
+    background: linear-gradient(180deg, #4897ee, #2f7ad6);
+    color: #fff !important;
+}
+
+.ba-rate-easy {
+    background: linear-gradient(180deg, #53c96b, #309d4d);
+    color: #fff !important;
+}
+
+
+.ba-review-complete {
+    text-align: center;
+    padding: 30px 16px 18px;
+    background: var(--ba-panel-bg);
+    border: 1px solid var(--ba-panel-border);
+    border-radius: var(--ba-panel-radius);
+    box-shadow: var(--ba-panel-shadow);
+}
+
+.ba-review-complete h3 {
+    margin: 0 0 8px;
+}
+
+.ba-review-complete p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+}
+
+.ba-review-error {
+    color: var(--text-error);
+    text-align: center;
+    padding: 18px;
+    border: 1px solid color-mix(in srgb, var(--text-error) 26%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--text-error) 8%, transparent);
+}
+
+.ba-markdown-plugin-warning {
+    padding: 10px 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--radius-s);
+    color: var(--text-warning);
+    background: var(--background-secondary);
+    font-size: var(--font-ui-small);
+}
+
+.ba-review-fallback {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+    margin: 0;
+}
+
+.ba-review-btn,.ba-review-jump-btn {
+    flex: 1.15;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent !important;
+    border: 1px dashed #80808066;
+    box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+    .ba-group-row,
+    .ba-review-header {
+        flex-wrap: wrap;
+    }
+
+    .ba-group-review-btn,
+    .ba-group-done,
+    .ba-review-nav,
+    .ba-review-group-label {
+        width: 100%;
+    }
+
+    .ba-review-nav {
+        justify-content: center;
+        margin-left: 0;
+    }
+
+    .ba-review-group-label {
+        max-width: none;
+    }
+
+    .ba-review-rating-bar {
+        flex-direction: column;
+    }
+
+    .ba-review-actions {
+        flex-direction: column;
+    }
+
+    .ba-dashboard-summary {
+        flex-wrap: wrap;
+    }
+
+    .ba-dashboard-summary-info,
+    .ba-dashboard-review-btn {
+        width: 100%;
+    }
+
+    .ba-review-title-bar {
+        flex-wrap: wrap;
+    }
+
+    .ba-review-nav-group {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* ============================================================
+   复习侧栏 — 数据图表
+   ============================================================ */
+.ba-review-sidebar-charts {
+    padding-top: 0;
+}
+
+.ba-charts-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.ba-charts-toggle {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 6px;
+    color: var(--text-muted);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.ba-charts-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-normal);
+}
+
+.ba-review-sidebar-charts.is-collapsed .ba-charts-body {
+    display: none;
+}
+
+.ba-charts-range {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.ba-charts-range-btn {
+    flex: 1;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--ba-panel-bg) !important;
+    border: 1px solid var(--ba-panel-border) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.ba-charts-range-btn.is-active {
+    color: var(--text-normal);
+    border-color: var(--interactive-accent) !important;
+}
+
+.ba-charts-kpi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ba-charts-kpi-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--ba-panel-bg);
+    border: 1px solid var(--ba-panel-border);
+}
+
+.ba-charts-kpi-value {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-normal);
+}
+
+.ba-charts-kpi-label {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.ba-charts-kpi-due { color: #df5e5e; }
+.ba-charts-kpi-mastered { color: #8b929d; }
+.ba-charts-kpi-positive { color: #2ea85d; }
+
+.ba-charts-note {
+    margin: 0 0 10px;
+    font-size: 10px;
+    line-height: 1.45;
+    color: var(--text-faint);
+}
+
+.ba-charts-empty {
+    margin: 0;
+    padding: 12px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    text-align: center;
+    background: var(--ba-panel-bg);
+    border: 1px dashed var(--ba-panel-border);
+    border-radius: 10px;
+}
+
+.ba-chart-block {
+    margin-bottom: 14px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 0.5px solid var(--background-modifier-border-focus);
+}
+
+.ba-chart-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ba-chart-title {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-normal);
+}
+
+.ba-chart-title-row .ba-chart-title {
+    margin-bottom: 0;
+}
+
+.ba-chart-subtitle {
+    font-size: 10px;
+    color: var(--text-faint);
+}
+
+.ba-chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ba-chart-svg {
+    display: block;
+    width: 100%;
+    min-width: 260px;
+    height: auto;
+}
+
+.ba-chart-bar-activity {
+    fill: color-mix(in srgb, #7c6cf0 72%, var(--background-primary));
+}
+
+.ba-chart-line-activity {
+    stroke: #a89cf8;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ba-chart-dot-activity {
+    fill: #a89cf8;
+    stroke: var(--background-primary);
+    stroke-width: 1.5;
+}
+
+.ba-chart-axis-label {
+    font-size: 9px;
+    fill: var(--text-faint);
+}
+
+.ba-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.ba-chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ba-chart-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.ba-chart-dot-hard { background: #e18b2d; }
+.ba-chart-dot-good { background: #4a8fd4; }
+.ba-chart-dot-easy { background: #2ea85d; }
+.ba-chart-dot-mastered { background: #8b929d; }
+.ba-chart-dot-due { background: #df5e5e; }
+
+.ba-chart-snapshot-embedded {
+    margin-top: 4px;
+}
+
+.ba-dashboard-summary .ba-chart-snapshot-embedded {
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.ba-chart-snapshot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ba-chart-snapshot-row {
+    display: grid;
+    grid-template-columns: 50px 1fr 28px;
+    align-items: center;
+    gap: 8px;
+}
+
+.ba-chart-snapshot-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.ba-chart-snapshot-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+.ba-chart-snapshot-track {
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--background-modifier-border) 55%, transparent);
+    overflow: hidden;
+}
+
+.ba-chart-snapshot-fill {
+    height: 100%;
+    min-width: 2px;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+}
+
+.ba-chart-snapshot-count {
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    color: var(--text-normal);
+}
+
+/* 缩减左侧Gutter宽度；允许当前复习 > 伸出至左侧 10px 留白 */
+.markdown-source-view.mod-cm6 .cm-gutters {
+    margin-inline-end: 0 !important;
+    overflow: visible;
+}
+
+/* Content Protection 未激活提示 */
+.ba-cp-activation-required {
+    margin: 0.75em 0 1em;
+    padding: 0.75em 1em;
+    font-size: var(--font-ui-small);
+    line-height: 1.5;
+    color: var(--text-normal);
+    background: color-mix(in srgb, var(--text-error) 8%, var(--background-primary));
+    border: 1px solid color-mix(in srgb, var(--text-error) 35%, transparent);
+    border-radius: var(--radius-m);
+}

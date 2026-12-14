@@ -1,0 +1,252 @@
+.markdown-preview-view .markplus-table-block{
+  text-align: start;
+  justify-content: flex-start;
+  align-items: flex-start;
+  justify-items: start;
+}
+
+
+.table-wrapper table.markplus-resizable-table {
+  width: 100%;  /* 由 wrapper 继承或单独设置 */
+}
+
+
+
+.markdown-preview-view .markplus-column-handle,
+.markdown-preview-view .markplus-table-menu-button,
+.el-table .markplus-column-handle,
+.el-table .markplus-table-menu-button {
+  display: none !important;
+}
+
+.markdown-source-view .cm-table-widget .markplus-resizable-table,
+.markdown-source-view .cm-preview-code-block .markplus-resizable-table,
+.markdown-source-view .markplus-resizable-table {
+  position: relative;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+
+.markplus-resizable-table th,
+.markplus-resizable-table td {
+  position: relative;
+  overflow-wrap: break-word;
+}
+
+.markplus-resizable-table :is(th, td).markplus-merge-anchor {
+  --table-cell-vertical-alignment: middle;
+  vertical-align: middle !important;
+}
+
+/* Obsidian's full-height wrapper otherwise keeps merged-cell text at the top. */
+.markdown-source-view.mod-cm6 .cm-table-widget
+table.markplus-resizable-table :is(th, td).markplus-merge-anchor > .table-cell-wrapper {
+  height: auto !important;
+}
+
+.markplus-resizable-table :is(th, td).markplus-merged-cell,
+.markplus-resizable-table :is(th, td)[hidden] {
+  display: none !important;
+}
+
+.markdown-source-view .cm-table-widget table.markplus-resizable-table.markplus-table-align-left :is(td, th),
+.cm-preview-code-block table.markplus-resizable-table.markplus-table-align-left :is(td, th),
+.markdown-preview-view table.markplus-resizable-table.markplus-table-align-left :is(td, th),
+.markplus-resizable-table.markplus-table-align-left :is(td, th) {
+  text-align: left !important;
+}
+
+.markdown-source-view .cm-table-widget table.markplus-resizable-table.markplus-table-align-center :is(td, th),
+.cm-preview-code-block table.markplus-resizable-table.markplus-table-align-center :is(td, th),
+.markdown-preview-view table.markplus-resizable-table.markplus-table-align-center :is(td, th),
+.markplus-resizable-table.markplus-table-align-center :is(td, th) {
+  text-align: center !important;
+}
+
+.markdown-source-view .cm-table-widget table.markplus-resizable-table.markplus-table-align-right :is(td, th),
+.cm-preview-code-block table.markplus-resizable-table.markplus-table-align-right :is(td, th),
+.markdown-preview-view table.markplus-resizable-table.markplus-table-align-right :is(td, th),
+.markplus-resizable-table.markplus-table-align-right :is(td, th) {
+  text-align: right !important;
+}
+
+.markdown-source-view .cm-table-widget table.markplus-resizable-table.markplus-table-align-left :is(td, th) .cm-line,
+.markdown-source-view .cm-table-widget table.markplus-resizable-table.markplus-table-align-center :is(td, th) .cm-line,
+.markdown-source-view .cm-table-widget table.markplus-resizable-table.markplus-table-align-right :is(td, th) .cm-line {
+  text-align: inherit !important;
+}
+
+.markplus-resizable-table :is(td, th).markplus-col-align-left {
+  text-align: left !important;
+}
+
+.markplus-resizable-table :is(td, th).markplus-col-align-center {
+  text-align: center !important;
+}
+
+.markplus-resizable-table :is(td, th).markplus-col-align-right {
+  text-align: right !important;
+}
+
+.markdown-preview-view table.markplus-resizable-table.markplus-table-style-horizontal-lines th,
+.markdown-preview-view table.markplus-resizable-table.markplus-table-style-horizontal-lines td,
+.markdown-preview-view table.markplus-resizable-table.markplus-table-style-horizontal-lines-striped th,
+.markdown-preview-view table.markplus-resizable-table.markplus-table-style-horizontal-lines-striped td,
+.markplus-resizable-table.markplus-table-style-horizontal-lines th,
+.markplus-resizable-table.markplus-table-style-horizontal-lines td,
+.markplus-resizable-table.markplus-table-style-horizontal-lines-striped th,
+.markplus-resizable-table.markplus-table-style-horizontal-lines-striped td {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-preview-view table.markplus-resizable-table.markplus-table-style-striped-rows tbody tr:nth-child(even) > *,
+.markdown-preview-view table.markplus-resizable-table.markplus-table-style-horizontal-lines-striped tbody tr:nth-child(even) > *,
+.markplus-resizable-table.markplus-table-style-striped-rows tbody tr:nth-child(even) > *,
+.markplus-resizable-table.markplus-table-style-horizontal-lines-striped tbody tr:nth-child(even) > * {
+  background-color: var(--markplus-table-stripe-row-background) !important;
+}
+
+.markdown-preview-view table.markplus-resizable-table thead tr > *,
+.markdown-source-view .cm-table-widget table.markplus-resizable-table thead tr > *,
+.cm-preview-code-block table.markplus-resizable-table thead tr > *,
+.markplus-resizable-table thead tr > * {
+  background-color: var(--markplus-table-header-background) !important;
+}
+
+.markdown-source-view.is-live-preview  .markplus-formula-result {
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+  padding:var(--size-2-2) var(--size-4-2);
+}
+
+/* Keep the result and native formula on one line without changing table layout. */
+.markdown-source-view.mod-cm6 .cm-table-widget
+.markplus-resizable-table :is(td, th):has(> .markplus-formula-result) > .table-cell-wrapper {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  vertical-align: middle;
+  padding-inline-start: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget
+.markplus-resizable-table :is(td, th) > .markplus-formula-result {
+  display: inline-block;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.markplus-column-handle {
+  position: absolute;
+  width: 8px;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+  z-index: 20;
+}
+
+.markplus-column-handle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background: transparent;
+  opacity: 0;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.markplus-resizable-table.markplus-has-active-handle .markplus-column-handle.is-active::after,
+.markplus-column-handle:hover::after {
+  opacity: 1;
+  background: var(--tab-outline-color);
+}
+
+.markplus-table-menu-button {
+  position: absolute;
+  left: -24px !important;
+  top: 2px !important;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  background: transparent !important;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.markplus-resizable-table:hover .markplus-table-menu-button,
+.markplus-table-menu-button:hover {
+  opacity: 1;
+}
+
+.markplus-table-menu-button:hover {
+  background: var(--background-modifier-border-hover);
+  color: var(--text-normal);
+}
+
+.markplus-cell-fill-handle {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  z-index: 26;
+  background-color: var(--background-modifier-border-focus);
+  border: 1px solid var(--background-primary);
+  border-radius: 0;
+  opacity: 1;
+}
+
+.markplus-cell-fill-target {
+  box-shadow: inset 0 0 0 2px var(--color-orange);
+}
+
+body.markplus-resize-cursor {
+  cursor: col-resize !important;
+}
+
+body.markplus-fill-cursor {
+  cursor: crosshair !important;
+}
+
+
+.cm-html-embed td, .markdown-rendered td,
+.cm-html-embed th, .markdown-rendered th{
+  font-size: var(--table-font-size, 16px);
+}
+
+.table-drag-fix :is(.markdown-preview-section,
+.markdown-rendered) table:not(.dataview.table-view-table){
+  margin: 16px 0 !important;
+  width: 100% !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget {
+  padding: 0px 20px;
+  overflow-x: inherit;
+  overflow-y: visible;
+}
+
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-table-widget[contenteditable=false] {
+  contain: layout style !important; /* 不使用 paint */
+}
+
+/* Formula source is visible only inside the native cell editor. */
+.markdown-source-view.mod-cm6 .cm-table-widget
+.markplus-resizable-table :is(td, th)[data-markplus-formula]:has(> .markplus-formula-result)
+> .table-cell-wrapper:not(:has(.cm-editor)) {
+  display: none !important;
+}

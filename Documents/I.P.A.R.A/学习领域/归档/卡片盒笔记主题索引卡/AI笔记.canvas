@@ -207,6 +207,60 @@
       "y": 4450,
       "width": 440,
       "height": 500
+    },
+    {
+      "id": "3d40049bf4cf4bb5",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/0-收集箱/AI笔记/2026-12-04.md",
+      "x": 0,
+      "y": 5000,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1796894580456-0001",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/0-收集箱/AI笔记/2026-12-10.md",
+      "x": 490,
+      "y": 5000,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1796951879269-0001",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/0-收集箱/AI笔记/2026-12-11.md",
+      "x": 980,
+      "y": 5000,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1797062239518-0001",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/0-收集箱/AI笔记/2026-12-12.md",
+      "x": 1470,
+      "y": 5000,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1797142494703-0001",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/0-收集箱/AI笔记/2026-12-13.md",
+      "x": 0,
+      "y": 5550,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1797210945806-0001",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/0-收集箱/AI笔记/2026-12-14.md",
+      "x": 490,
+      "y": 5550,
+      "width": 440,
+      "height": 500
     }
   ]
 }

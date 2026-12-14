@@ -1,0 +1,9 @@
+{
+  "id": "pelemind",
+  "name": "PeleMind",
+  "version": "0.2.2",
+  "minAppVersion": "1.15.0",
+  "description": "Markdown 思维导图：分支内原生 Markdown 渲染、原文定位与节点形状,Mermaid增强。",
+  "author": "ytmaps_鱼先生",
+  "isDesktopOnly": false
+}

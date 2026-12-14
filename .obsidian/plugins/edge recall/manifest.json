@@ -1,0 +1,9 @@
+{
+  "id": "edge-recall",
+  "name": "Edge Recall",
+  "version": "0.3.9",
+  "minAppVersion": "1.0.0",
+  "description": "Anki复习卡片插件，提供强大的复习功能",
+  "author": "ytmaps_鱼先生",
+  "isDesktopOnly": false
+}

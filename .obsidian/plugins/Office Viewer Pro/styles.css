@@ -1,0 +1,694 @@
+.office-viewer-root {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--background-secondary);
+}
+
+.office-viewer-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-bottom: 0.5px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.office-viewer-toolbar .clickable-icon {
+  background: transparent;
+  box-shadow: none;
+}
+
+.office-viewer-toolbar .clickable-icon:hover {
+  background: var(--background-modifier-hover);
+}
+
+.office-viewer-external-download-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 35%);
+}
+
+.office-viewer-external-download-panel {
+  width: min(480px, calc(100vw - 40px));
+  padding: 20px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-l);
+}
+
+.office-viewer-external-download-url {
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.office-viewer-external-download-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--background-modifier-border);
+}
+
+.office-viewer-external-download-bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--interactive-accent);
+  transition: width 120ms linear;
+}
+
+.office-viewer-external-download-bar.is-indeterminate { animation: office-viewer-download 1.2s ease-in-out infinite alternate; }
+.office-viewer-external-download-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@keyframes office-viewer-download {
+  from { transform: translateX(-80%); }
+  to { transform: translateX(185%); }
+}
+
+.office-viewer-spacer { flex: 1; }
+
+.office-viewer-search-bar {
+  display: flex;
+  position: absolute;
+  z-index: 18;
+  top: 96px;
+  left: 50%;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px 3px 2px 7px;
+  transform: translateX(-50%);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-s);
+}
+
+.office-viewer-search-input {
+  width: min(190px, 22vw);
+  min-width: 80px;
+  height: 26px;
+  padding: 2px 5px;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.office-viewer-search-count {
+  min-width: 46px;
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.office-viewer-search-bar .clickable-icon {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.office-viewer-search-bar .clickable-icon:hover { background: var(--background-modifier-hover); }
+
+.office-viewer-review-bar {
+  display: flex;
+  position: absolute;
+  z-index: 18;
+  top: 52px;
+  left: 50%;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 4px 3px 10px;
+  transform: translateX(-50%);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-primary-alt);
+  box-shadow: var(--shadow-s);
+}
+
+.office-viewer-review-bar > button {
+  min-height: 28px;
+  margin: 0;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+.office-viewer-review-count { color: var(--text-normal); font-weight: var(--font-medium); }
+.office-viewer-review-count:hover,
+.office-viewer-review-cancel:hover { background: var(--background-modifier-hover); }
+.office-viewer-review-cancel { color: var(--text-muted); }
+.office-viewer-review-send { padding-inline: 14px !important; }
+
+.office-viewer-request-change {
+  position: absolute;
+  z-index: 20;
+  min-height: 30px;
+  padding: 4px 12px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+
+.office-viewer-review-composer {
+  display: flex;
+  position: absolute;
+  z-index: 21;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(300px, calc(100% - 24px));
+  padding: 12px;
+  transform: translateX(-50%);
+  border-radius: var(--radius-m);
+  background: white;
+  box-shadow: var(--shadow-l);
+}
+
+.office-viewer-review-composer-title { font-weight: var(--font-semibold); }
+.office-viewer-review-experimental { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.office-viewer-review-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+}
+.office-viewer-review-composer-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.office-viewer-review-composer-actions > button { margin: 0; }
+
+.office-viewer-review-list {
+  position: absolute;
+  z-index: 22;
+  top: 96px;
+  right: 12px;
+  width: min(430px, calc(100% - 24px));
+  max-height: min(520px, calc(100% - 64px));
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-l);
+}
+
+.office-viewer-review-list-title { padding: 6px 8px 10px; font-weight: var(--font-semibold); }
+.office-viewer-review-list-item { display: flex; align-items: stretch; gap: 4px; }
+.office-viewer-review-list-main {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  text-align: left;
+}
+.office-viewer-review-list-main:hover { background: var(--background-modifier-hover); }
+.office-viewer-review-list-number {
+  display: inline-flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+}
+.office-viewer-review-list-text { min-width: 0; overflow-wrap: anywhere; }
+.office-viewer-review-list-request { margin-top: 3px; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.office-viewer-review-remove { flex: 0 0 auto; align-self: center; }
+
+.office-viewer-zoom,
+.office-viewer-page-label {
+  min-width: 44px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.office-viewer-fonts { color: var(--text-muted) !important; }
+
+.office-viewer-update-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.office-viewer-status {
+  display: flex;
+  position: absolute;
+  inset: 41px 0 0;
+  z-index: 2;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+}
+
+.office-viewer-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.office-viewer-scroll-staging {
+  position: absolute;
+  inset: 41px 0 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.office-viewer-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  box-sizing: border-box;
+  width: min(100%, var(--file-line-width, 100%));
+  min-width: 0;
+  min-height: 100%;
+  margin-inline: auto;
+  padding: 18px;
+}
+
+.office-viewer-page {
+  flex: 0 0 auto;
+  max-width: none;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 22%);
+}
+
+.office-viewer-page-pending {
+  width: min(816px, 100%);
+  aspect-ratio: 8.5 / 11;
+}
+
+.office-viewer-page-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(100deg, var(--background-primary) 30%, var(--background-modifier-hover) 50%, var(--background-primary) 70%);
+  background-size: 220% 100%;
+  animation: office-viewer-loading 1.5s infinite;
+}
+
+@keyframes office-viewer-loading { to { background-position-x: -220%; } }
+
+.office-viewer-page-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.office-viewer-review-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.office-viewer-search-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.office-viewer-link-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.office-viewer-link-highlight {
+  position: absolute;
+  border-radius: 2px;
+  background: hsla(var(--interactive-accent-hsl), .30);
+  box-shadow: inset 0 0 0 1px hsla(var(--interactive-accent-hsl), .32);
+}
+
+.office-viewer-search-highlight {
+  position: absolute;
+  border-radius: 2px;
+  background: rgb(255 213 0 / 42%);
+  box-shadow: inset 0 0 0 1px rgb(179 132 0 / 28%);
+}
+
+.office-viewer-search-highlight.is-current {
+  background: rgb(255 139 38 / 62%);
+  box-shadow: inset 0 0 0 2px rgb(199 82 0 / 65%);
+}
+
+.office-viewer-review-highlight {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 3px;
+  background: hsla(var(--interactive-accent-hsl), .24);
+  box-shadow: inset 0 0 0 1px hsla(var(--interactive-accent-hsl), .12);
+}
+
+.office-viewer-review-highlight.is-image {
+  border: 2px solid var(--interactive-accent);
+  background: hsla(var(--interactive-accent-hsl), .10);
+}
+
+.office-viewer-review-overlay.is-stale .office-viewer-review-highlight {
+  background: color-mix(in srgb, var(--text-warning) 20%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-warning) 55%, transparent);
+}
+
+.office-viewer-root button.office-viewer-review-badge {
+  display: inline-flex;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  transform: translate(-20%, -50%);
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  box-shadow: var(--shadow-s);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  pointer-events: auto;
+}
+.office-viewer-canvas { display: block; }
+.office-viewer-text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  user-select: text;
+}
+
+.office-viewer-image-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.office-viewer-root button.office-viewer-image-target {
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.office-viewer-root button.office-viewer-image-target:hover {
+  border-color: hsla(var(--interactive-accent-hsl), .55);
+  background: hsla(var(--interactive-accent-hsl), .08);
+}
+
+.office-viewer-root button.office-viewer-image-target:is(.is-selected, :focus-visible) {
+  border: 2px solid var(--interactive-accent);
+  background: hsla(var(--interactive-accent-hsl), .12);
+  box-shadow: 0 0 0 2px hsla(var(--interactive-accent-hsl), .22);
+}
+
+/* Keep this in sync with pdfjs-dist 4.10's text_layer_builder.css. Glyph
+   dimensions/transforms are generated inline by PDF.js and must not be
+   replaced with rules from another PDF.js release. */
+.office-viewer-text .textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-align: initial;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+  background-color: transparent;
+  user-select: text;
+}
+
+.office-viewer-text .textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  user-select: text;
+}
+
+.office-viewer-text .textLayer > :not(.markedContent),
+.office-viewer-text .markedContent span:not(.markedContent) {
+  z-index: 1;
+}
+
+.office-viewer-text .textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.office-viewer-text .textLayer span[role="img"] {
+  cursor: default;
+  user-select: none;
+}
+
+.office-viewer-text .textLayer span::selection { color: transparent; background: hsla(var(--interactive-accent-hsl), .28); }
+.office-viewer-text br::selection { background: transparent; }
+
+.office-viewer-page-error,
+.office-viewer-failure {
+  box-sizing: border-box;
+  padding: 24px;
+  color: var(--text-error);
+}
+
+.office-viewer-failure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100%;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.office-viewer-failure-title {
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+}
+
+.office-viewer-diagnostic {
+  width: min(720px, 90%);
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.office-viewer-diagnostic summary { cursor: pointer; }
+
+.office-viewer-diagnostic pre {
+  overflow: auto;
+  max-height: 220px;
+  padding: 10px;
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.office-viewer-runtime-setup { color: var(--text-normal); }
+
+.office-viewer-runtime-description {
+  width: min(560px, 90%);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.office-viewer-runtime-message {
+  width: min(560px, 90%);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.office-viewer-runtime-track {
+  width: min(420px, 80%);
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--background-modifier-border);
+}
+
+.office-viewer-runtime-progress {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--interactive-accent);
+  transition: width 120ms linear;
+}
+
+.office-viewer-runtime-progress.is-indeterminate { animation: office-viewer-runtime-progress 1.2s ease-in-out infinite alternate; }
+.office-viewer-runtime-actions { display: flex; gap: 8px; }
+.office-viewer-runtime-actions > button { margin: 0; }
+
+@keyframes office-viewer-runtime-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(190%); }
+}
+.office-viewer-prewarm-description {
+  color: var(--text-muted);
+  margin-top: 0;
+}
+
+.office-viewer-prewarm-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.office-viewer-prewarm-metric {
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.office-viewer-prewarm-metric-value {
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+}
+
+.office-viewer-prewarm-metric-label,
+.office-viewer-prewarm-current {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.office-viewer-prewarm-track {
+  background: var(--background-modifier-border);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.office-viewer-prewarm-progress {
+  background: var(--interactive-accent);
+  height: 100%;
+  min-width: 0;
+  transition: width 160ms ease;
+}
+
+.office-viewer-prewarm-state {
+  margin-top: 8px;
+}
+
+.office-viewer-prewarm-current {
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.office-viewer-prewarm-problems {
+  max-height: 240px;
+  overflow: auto;
+  padding-inline-start: 24px;
+}
+
+.office-viewer-prewarm-problems li {
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.office-viewer-settings-problems {
+  margin: 6px 0 12px;
+}
+
+.office-viewer-settings-problems > summary {
+  cursor: pointer;
+  font-size: smaller;
+  color: var(--text-muted);
+}
+
+.office-viewer-settings-problems-body {
+  /* Match the original <small> error text without nested size reductions. */
+  font-size: smaller;
+  line-height: 1.35;
+  color: var(--text-muted);
+  max-height: 240px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+
+.office-viewer-settings-problems-body :is(ul, li, p, div) {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+.office-viewer-settings-problems-body ul {
+  padding-inline-start: 16px;
+}
+
+.office-viewer-settings-problems-body li {
+  padding: 3px 0;
+}
+
+.office-viewer-settings-problems-body li + li {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+@media (max-width: 600px) {
+  .office-viewer-prewarm-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -22,13 +22,44 @@ cssclasses:
 [[笔记抬头模块]]
 ```
 
-关联：[[AI 幼儿园项目]]。最近核对日期：2026-11-25。
+关联 [[AI 幼儿园项目]]、[[机智视达办公网络拓扑（现状与改造方案）]] 和 [[NAS SMB 网络磁盘挂载]]。公司 Gitea 连通性最近核对于 2026-12-10。
 
 ### 当前工作目录
 
 - Mac 上的 TK-SEA 工作目录为 `/Users/yuandesheng/code/tk-sea-seller`，使用 macOS 的 `yuandesheng` 账号打开。该目录目前仅所有者可访问，`cuizhanwei` 无法进入。
 - 原 `/Users/cuizhanwei/code/yuandesheng` 已于 2026-11-25 从原路径移出，归档在 `/Users/cuizhanwei/code/.archive/2026-11-25/yuandesheng`。归档包含幼儿园资料库、内层应用库和机器人库。移动后已核对幼儿园资料库仍在 `174e828`，机器人库仍在 `5d84ec6`。
 - 机器人项目在 `/Users/yuandesheng/code/openRobotWholeMachine`，使用 macOS 的 `yuandesheng` 账号打开。它与 TK-SEA 是同级的独立仓库。2026-11-25 通过 Git bundle 对齐到 [Gitea](http://192.168.66.170:39979/yuandesheng/openRobotWholeMachine) 的 `master`（`5d84ec6`），工作区干净，`origin` 指向 Gitea，提交署名为 `yuandesheng <yuandesheng@jizhishida.com>`。该 macOS 账号直连此 Gitea 仓库时仍提示 `Permission denied (publickey)`，配置可用的 Gitea SSH 身份后才能直接拉取或推送。
+
+### 公司 Gitea 地址与同步故障（2026-12-09 至 10）
+
+| 入口 | 地址 | 12 月 10 日核对结果 |
+|---|---|---|
+| 公司局域网 Gitea SSH | `192.168.66.170:36731` | Ubuntu 和 `cuizhanwei` 的 Mac 都能读取远端 `master`，Ubuntu 已验证推送成功 |
+| 公司 NAS 的 Tailscale 节点 `dxp4800-nas` | `100.92.228.2:36731` | 节点显示离线，TCP 36731 实测连接超时 |
+| `cuizhanwei` 的 Mac SSH | `100.72.31.49:22` | 用于远程进 Mac，12 月 9 日曾用于传 Git 增量包 |
+
+- 局域网仓库地址 `ssh://git@192.168.66.170:36731/yuandesheng/openRobotWholeMachine.git`
+- Tailscale 仓库地址 `ssh://git@100.92.228.2:36731/yuandesheng/openRobotWholeMachine.git`
+
+12 月 9 日早上，Ubuntu 在 TCP 已连接后收到 `kex_exchange_identification: Connection closed by remote host`。SSH 在密钥认证前断开，拉取和推送都失败。本地提交 `6e3c64c` 已生成，随后通过 SSH 把 Git bundle 交给 Mac，由 Mac 在临时仓库快进推送。Ubuntu 缓存的 `origin/master` 还在 `85a6627`，因此一度显示领先一个提交。服务端当时关闭连接的具体原因仍需查日志。
+
+12 月 10 日，两机在公司局域网合并并推送到 `9d81930`，随后核对 Ubuntu、Mac 工作树和 Gitea `master` 三处一致。Mac 商品工作树位于 `/Users/cuizhanwei/.codex/worktrees/taobao-materials-20261209/openRobotWholeMachine`。这个工作树原来缺少远端和上游，现已将 `origin` 指向公司 Gitea，并设置跟踪 `origin/master`。
+
+#### 下次排查顺序
+
+在实际工作的项目目录执行以下只读查询，先核对工作树、分支和真实远端提交。
+
+```bash
+git rev-parse --show-toplevel
+git status --short --branch
+git remote -v
+git ls-remote --exit-code origin refs/heads/master
+```
+
+- 远端可读且本机只显示领先一个提交时，先比对 `git rev-parse HEAD` 与远端返回的提交。两者相同就执行 `git fetch origin master` 刷新缓存，再用 `git rev-list --left-right --count HEAD...origin/master` 核对。`0 0` 表示一致。
+- `origin` 不存在时，先确认所在目录是不是临时工作树。用上面的完整局域网 URL 替换 `git ls-remote` 中的 `origin`。直连成功后再核对这个工作树应绑定的远端和分支。
+- 局域网握手断开时，用 `ssh -v -o BatchMode=yes -o ConnectTimeout=5 -p 36731 git@192.168.66.170` 查看断开阶段。握手前断开记下时间供查服务端日志。若返回 `Permission denied (publickey)`，检查当前系统账号使用的 SSH 密钥及其 Gitea 登记。
+- 走 Tailscale 前用 `tailscale ping --c 1 --timeout 3s 100.92.228.2` 和 `nc -vz -w 5 100.92.228.2 36731` 核对节点及端口。公司内网可用时优先用局域网地址。若 Ubuntu 直连仍失败而 Mac 能读 Gitea，可沿用已验证的 Git bundle 交接，再由 Mac 快进推送并独立回读远端。
 
 ### 幼儿园两个仓库的位置（2026-11-24 历史记录）
 

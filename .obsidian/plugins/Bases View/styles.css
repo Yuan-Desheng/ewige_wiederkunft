@@ -50,11 +50,24 @@
 /* 通用图表容器样式 */
 .bases-line-chart-container,
 .bases-bar-chart-container,
-.bases-pie-chart-container {
+.bases-pie-chart-container,
+.bases-heat-map-container {
     border-radius: 4px;
     margin: 2px 2px;
     min-height: 200px;
     position: relative;
+}
+
+/* 热力图容器：此前没有任何样式，打印/窄容器下会按固定像素溢出 */
+.heat-map-chart-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+.bases-heat-map-container .bases-chart-svg {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
 }
 
 /* 多图表分组容器样式 */
@@ -94,6 +107,17 @@
     display: block;
     margin: 0 0;
     border-radius: 4px;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    overflow: visible;
+}
+
+/* 饼图保持配置的 size 作为最大宽度，不强行拉满容器 */
+.bases-pie-chart-container .bases-chart-svg {
+    width: auto;
+    max-width: 100%;
+    height: auto;
 }
 
 
@@ -295,22 +319,114 @@
     }
 }
 
-/* 打印样式 */
+/* 打印样式：让嵌入的 Base 图表按页面宽度等比缩放，并避免被裁切 */
 @media print {
+    .bases-embed.bases-has-chart,
+    .block-language-base.bases-has-chart {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .bases-embed.bases-has-chart .bases-view,
+    .block-language-base.bases-has-chart .bases-view {
+        overflow: visible !important;
+    }
+
+    /* 隐藏窗口/打印容器不在 .app-container 下，核心的 bases-header
+       默认边框会变成一条多余横线；PDF 导出时统一去掉。 */
+    .print .bases-header,
+    .bases-embed.bases-has-chart .bases-header,
+    .block-language-base.bases-has-chart .bases-header {
+        --bases-header-border-width: 0;
+        border-bottom-width: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* 阅读/编辑视图里的“编辑代码块”等悬浮按钮不应出现在 PDF 中 */
+    .print .bases-embed .edit-block-button,
+    .bases-embed.bases-has-chart .edit-block-button {
+        display: none !important;
+    }
+
     .bases-line-chart-container,
     .bases-bar-chart-container,
-    .bases-pie-chart-container {
+    .bases-pie-chart-container,
+    .bases-heat-map-container {
         break-inside: avoid;
-        border: 1px solid #ccc;
-        background: white;
+        page-break-inside: avoid;
+        background: #fff;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        overflow: visible !important;
+        max-width: 100% !important;
     }
-    
-    .bases-chart-tooltip {
-        display: none;
+
+    .bases-chart-group {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
     }
-    
+
+    .bases-line-chart-container *,
+    .bases-bar-chart-container *,
+    .bases-pie-chart-container *,
+    .bases-heat-map-container * {
+        animation: none !important;
+        transition: none !important;
+    }
+
     .bases-chart-svg {
-        box-shadow: none;
+        box-shadow: none !important;
+        width: 100% !important;
+        height: auto !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+    }
+
+    .bases-pie-chart-container .bases-chart-svg {
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    .bases-chart-tooltip,
+    .heat-map-nav-container {
+        display: none !important;
+    }
+
+    /* 保留用户在视图/插件里设置的图例位置，不再在打印时强制到底部。 */
+    .bases-line-legend,
+    .bases-bar-legend {
+        max-width: 100% !important;
+    }
+
+    /* 饼图“右侧”图例在 PDF 中不要因为换行掉到底部：
+       保持不换行，空间不足时让 SVG 和文字一起收缩。 */
+    .bases-pie-chart-wrapper {
+        flex-wrap: nowrap !important;
+    }
+
+    .bases-pie-chart-wrapper .bases-chart-svg {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .bases-pie-legend {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .bases-pie-legend > div {
+        min-width: 0 !important;
+    }
+
+    .bases-pie-legend span {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
     }
 }
 

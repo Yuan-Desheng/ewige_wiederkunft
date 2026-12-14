@@ -1,0 +1,226 @@
+.nav-file-title.obsitable-sync-bitable .nav-file-title-content::before,
+.nav-file-title.obsitable-sync-docx .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  height: 14px;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  width: 14px;
+  -webkit-mask-image: var(--obsitable-feishu-sync-icon);
+  mask-image: var(--obsitable-feishu-sync-icon);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.nav-file-title.obsitable-sync-bitable .nav-file-title-content::before {
+  background-color: #5bd3b3;
+}
+
+.nav-file-title.obsitable-sync-docx .nav-file-title-content::before {
+  background-color: #269ad9;
+}
+
+.obsitable-setting-warning {
+  color: var(--text-error);
+  font-weight: 600;
+  font-size: small;
+}
+
+.obsitable-api-usage-status {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.obsitable-api-usage-status-icon {
+  align-items: center;
+  display: inline-flex;
+  height: 18px;
+  width: 18px;
+}
+
+.obsitable-api-usage-status-icon svg {
+  display: block;
+  height: 18px;
+  width: 18px;
+}
+
+img.feishu-sync-image--broken {
+  opacity: 0.6;
+}
+
+.obsitable-api-usage-status-percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.obsitable-api-usage-status-icon.is-pulsing {
+  animation: obsitable-api-usage-breathe 1.15s ease-in-out 2;
+}
+
+@keyframes obsitable-api-usage-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.97);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.obsitable-connection-heading {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.obsitable-connection-heading h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.obsitable-mapping-card {
+  background: var(--background-modifier-hover);
+  border-radius: var(--setting-items-radius);
+  margin-top: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.obsitable-mapping-heading {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.obsitable-mapping-title {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.obsitable-mapping-title h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.obsitable-mapping-status-badge {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.obsitable-mapping-status-badge--deleted {
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+}
+
+.obsitable-mapping-remote-deleted-notice {
+  background: var(--background-modifier-error);
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 14px 12px;
+  padding: 10px 12px;
+}
+
+.obsitable-mapping-toggle-icon {
+  color: var(--text-muted);
+  flex: 0 0 auto;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.obsitable-mapping-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.obsitable-icon-button {
+  align-items: center;
+  display: inline-flex;
+  height: 32px;
+  justify-content: center;
+  padding: 0;
+  width: 32px;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.obsitable-mapping-content {
+  padding: 4px 14px 12px;
+}
+
+.obsitable-mapping-card.is-collapsed .obsitable-mapping-content {
+  display: none;
+}
+
+.obsitable-folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: -8px 0 12px;
+  padding-left: var(--size-4-4);
+  width: 100%;
+}
+
+.obsitable-folder-list-empty {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-top: 10px;
+}
+
+.obsitable-folder-list-item {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.obsitable-folder-list-item span {
+  overflow-wrap: anywhere;
+  color: var(--text-faint);
+  font-size: small;
+}
+.obsitable-folder-list-item span::before{
+  content: "📁 \00A0";
+}
+
+.obsitable-oauth-url {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.obsitable-oauth-status {
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  margin-top: 8px;
+}
+
+.obsitable-mapping-card input.is-invalid {
+  border-color: var(--text-error);
+  box-shadow: 0 0 0 1px var(--text-error);
+}

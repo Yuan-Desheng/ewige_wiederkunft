@@ -1,0 +1,301 @@
+/* Hide only Pele's native controls; keep the SVG and zoom interactions intact. */
+body.pelemind-hide-zoom-controls div.pele.pele-zoom { display: none !important; }
+
+.pelemind-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 8px;
+  overflow: hidden;
+  overflow-anchor: none;
+  --pele-bg: var(--background-primary);
+  --pele-fg: var(--text-normal);
+  --pele-muted: var(--text-muted);
+  --pele-line: var(--text-muted);
+  --pele-surface: var(--background-secondary);
+  --pele-surface-alt: var(--background-modifier-hover);
+  --pele-border: var(--background-modifier-border);
+  --pele-accent: var(--interactive-accent);
+  --pele-font: var(--font-text);
+  --pele-font-mono: var(--font-monospace);
+}
+.pelemind-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 160px;
+  min-width: 0;
+  overflow: hidden;
+}
+.pelemind-floating-toolbar {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  top: 10px;
+  max-height: calc(100% - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 0.5px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+.pelemind-toolbar, .pelemind-edit-toolbar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+.pelemind-floating-toolbar > :not(:first-child) {
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 6px;
+}
+.pelemind-view .pelemind-tool-button {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 6px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.pelemind-view .pelemind-tool-button:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.pelemind-view .pelemind-tool-button.is-active { color: var(--interactive-accent); background: var(--background-modifier-hover); }
+.pelemind-view .pelemind-tool-button:disabled { opacity: 0.35; }
+.pelemind-tool-button svg { width: 18px; height: 18px; }
+.pelemind-tool-button svg.pelemind-tool-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.pelemind-tool-button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.pelemind-search {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 66px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(360px, calc(100% - 76px));
+  padding: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+.pelemind-search[hidden], .pelemind-error[hidden] { display: none; }
+.pelemind-search input { flex: 1; min-width: 0; width: 100%; }
+.pelemind-search-count { flex-shrink: 0; white-space: nowrap; font-size: var(--font-ui-small); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.pelemind-search-count { max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.pelemind-settings {
+  position: absolute; z-index: 4; top: 10px; right: 66px;
+  width: min(280px, calc(100% - 76px)); max-height: calc(100% - 20px); overflow: auto;
+  display: flex; flex-direction: column; gap: 10px; padding: 12px;
+  border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m);
+  background: var(--background-primary); box-shadow: var(--shadow-s); font-size: var(--font-ui-small);
+}
+.pelemind-settings[hidden], .pelemind-relations[hidden], .pelemind-relations button[hidden] { display: none; }
+.pelemind-settings-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pelemind-settings-header-actions { display: flex; align-items: center; flex-shrink: 0; gap: 2px; }
+.pelemind-settings label { display: flex; align-items: center; gap: 8px; }
+.pelemind-settings .pelemind-setting-select { justify-content: space-between; }
+.pelemind-settings select { max-width: 65%; min-width: 0; }
+.pelemind-relations { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--background-modifier-border); padding-top: 10px; }
+.pelemind-relations label { display: flex; align-items: center; gap: 8px; }
+.pelemind-relations .pelemind-relation-depth { flex-direction: column; align-items: stretch; }
+.pelemind-relation-status {
+  position: absolute; z-index: 2; top: 10px; left: 10px; max-width: calc(100% - 90px);
+  padding: 6px 10px; border-radius: var(--radius-s); background: var(--background-primary);
+  color: var(--text-muted); font-size: var(--font-ui-small); overflow-wrap: anywhere;
+}
+.pelemind-relation-status[hidden] { display: none; }
+.pelemind-reference-node > :is(rect, path, circle, ellipse, polygon) { stroke-dasharray: 4 3; }
+.pelemind-relation-group > .pele-label { fill: var(--text-muted); }
+.pelemind-search .pelemind-tool-button { flex-shrink: 0; }
+.pelemind-diagram .pele-node.pelemind-search-match:not(.pelemind-selected) > :is(rect, circle, ellipse, path, polygon) {
+  stroke: var(--interactive-accent); stroke-width: 1.5px; stroke-dasharray: 3 3;
+}
+.pelemind-error {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 12px;
+  right: 68px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 8px;
+  background: var(--background-primary);
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+.pelemind-shape-picker {
+  position: absolute;
+  z-index: 3;
+  right: 66px;
+  display: grid;
+  grid-template-columns: repeat(4, 30px);
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 76px);
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+.pelemind-shape-picker[hidden] { display: none; }
+.pelemind-view .pelemind-shape-button.is-active { color: var(--text-on-accent); background: var(--interactive-accent); }
+.pelemind-shape-button svg { width: 18px; height: 18px; }
+.pelemind-shape-button .pelemind-bang-icon { width: 20px; height: 20px; flex-shrink: 0; overflow: visible; }
+.pelemind-shape-button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.pelemind-diagram {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 20px;
+}
+.pelemind-diagram > svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  touch-action: none;
+  cursor: grab;
+}
+.pelemind-diagram.is-panning > svg { cursor: grabbing; user-select: none; }
+.pelemind-diagram .pele-node { cursor: pointer; }
+.pelemind-diagram .pelemind-fold-hidden { display: none !important; }
+.pelemind-diagram.is-node-dragging { cursor: grabbing; user-select: none; }
+.pelemind-drag-source { opacity: 0.25; }
+.pelemind-drag-ghost {
+  position: fixed; z-index: 10000; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  box-sizing: border-box; padding: 8px 12px; border-radius: 9px;
+  background: color-mix(in srgb, var(--background-primary) 85%, var(--interactive-accent) 15%);
+  color: var(--text-normal); opacity: 0.88;
+  border: 2px solid var(--interactive-accent); box-shadow: var(--shadow-s);
+  font-family: var(--font-text); overflow: hidden;
+}
+.pelemind-drag-ghost.is-invalid { opacity: 0.65; border-style: dashed; }
+.pelemind-drag-title { font-size: 16px; font-weight: 500; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pelemind-drag-hint { font-size: 11px; line-height: 14px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pelemind-drag-count { margin-left: 6px; font-size: 11px; color: var(--interactive-accent); }
+.pelemind-drag-overlay { position: fixed; z-index: 9999; pointer-events: none; overflow: hidden; }
+.pelemind-drag-edge { fill: none; stroke: var(--interactive-accent); stroke-width: 1.5px; stroke-dasharray: 5 3; opacity: 0.85; }
+.pelemind-drag-slot { fill: var(--interactive-accent); fill-opacity: 0.55; stroke: var(--interactive-accent); stroke-width: 1.5px; stroke-dasharray: 5 3; }
+.pelemind-hit-area { fill: transparent; stroke: transparent; pointer-events: all; }
+.pelemind-diagram:not(.is-node-dragging) .pele-node:not(.pelemind-selected):hover > .pelemind-hit-area {
+  fill: var(--background-modifier-hover);
+  stroke: var(--background-modifier-border);
+}
+.pelemind-diagram .pele-node.pelemind-selected > :is(rect, circle, ellipse, path, polygon) {
+  stroke: var(--interactive-accent);
+  stroke-width: 2.5px;
+}
+.pelemind-diagram .pele-node:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 4px;
+}
+.pelemind-add-branch { cursor: pointer; }
+.pelemind-add-branch circle {
+  fill: var(--interactive-accent);
+  stroke: var(--background-primary);
+  stroke-width: 1.5;
+}
+.pelemind-add-branch path {
+  fill: none;
+  stroke: var(--text-on-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.pelemind-add-branch:hover circle { fill: var(--interactive-accent-hover); }
+.pelemind-add-branch:focus-visible circle { stroke: var(--text-normal); stroke-width: 2; }
+@media (max-width: 600px) {
+  .pelemind-view { padding: 8px; }
+}
+
+.pelemind-measure {
+  position: absolute;
+  left: -100000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pelemind-branch-markdown {
+  display: flow-root;
+  width: max-content;
+  min-width: 0;
+  max-width: 360px;
+  max-height: 360px;
+  box-sizing: border-box;
+  /* The SVG frame supplies node padding; do not add it inside the slot too. */
+  padding: 0;
+  overflow: auto;
+  color: var(--text-normal);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.pelemind-branch-markdown > :first-child { margin-top: 0; }
+.pelemind-branch-markdown > :last-child { margin-bottom: 0; }
+/* Percentage-sized progress controls have no usable intrinsic width in a
+   max-content measurement slot. Give only these branches a definite floor. */
+.pelemind-branch-markdown:has(progress) { min-width: 160px; }
+.pelemind-branch-markdown progress { max-width: 100%; vertical-align: middle; }
+.pelemind-branch-markdown img, .pelemind-branch-markdown video {
+  max-width: 320px;
+  max-height: 240px;
+  object-fit: contain;
+}
+.pelemind-branch-markdown .callout { margin: 0; }
+.pelemind-branch-markdown .table-wrapper, .pelemind-branch-markdown pre { overflow: auto; max-width: 100%; }
+.pelemind-branch-markdown table { width: max-content; }
+.pelemind-rich-node { cursor: default; }
+
+.pelemind-a11y-labels {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pelemind-controls-layer { pointer-events: none; }
+.pelemind-controls-layer .pelemind-add-branch { pointer-events: all; }
+
+.pelemind-controls-layer .pelemind-fold-branch { pointer-events: all; cursor: pointer; }
+.pelemind-branch-control-link { fill: none; stroke: var(--interactive-accent); stroke-width: 1.5; pointer-events: none; }
+.pelemind-fold-hit { fill: transparent; stroke: none; }
+.pelemind-fold-ring { fill: var(--background-primary); stroke: var(--interactive-accent); stroke-width: 1.5; }
+.pelemind-fold-branch text { fill: var(--interactive-accent); stroke: none; font-family: var(--font-interface); font-size: 12px; font-weight: 500; pointer-events: none; }
+.pelemind-fold-branch:hover .pelemind-fold-ring { stroke: var(--interactive-accent-hover); stroke-width: 2; }
+.pelemind-fold-branch:focus-visible .pelemind-fold-ring { stroke: var(--text-normal); stroke-width: 2; }
+
+.pelemind-data-diagram { width: 100%; min-width: 0; }
+.pelemind-data-error:not(:empty) {
+  color: var(--text-error);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.5em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+/* Native live-preview Mermaid bypasses Markdown postprocessors in Obsidian 1.15. */
+.cm-preview-code-block.pelemind-live-data > .mermaid,
+.cm-preview-code-block.pelemind-live-data > pre { display: none !important; }

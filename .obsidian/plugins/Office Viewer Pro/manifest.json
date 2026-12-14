@@ -1,0 +1,9 @@
+{
+  "id": "office-viewer-pro",
+  "name": "Office Viewer Pro",
+  "version": "0.2.3",
+  "minAppVersion": "1.12.7",
+  "description": "在 Obsidian 标签页中以打开 Word、Excel 和 PowerPoint 文件。并支持通过Flowtext Agent创建、修改、编辑office文档",
+  "author": "ytmaps_鱼先生",
+  "isDesktopOnly": true
+}

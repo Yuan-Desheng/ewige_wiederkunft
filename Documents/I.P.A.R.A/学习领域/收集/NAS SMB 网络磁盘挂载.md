@@ -3,7 +3,7 @@ createTime: 2026-07-23 13:44
 笔记ID: 20260723134401
 multiFile:
 multiMedia:
-description: 在 Ubuntu 24.04 上把内网 NAS（绿联 NASync DXP4800）挂为网络磁盘位置，局域网 + Tailscale 双路径智能切换，失败自动回退。
+description: 在 Ubuntu 24.04 上挂载绿联 NASync DXP4800 的 SMB 共享。每次执行挂载脚本时优先走局域网，局域网 SMB 端口不可达时再尝试 Tailscale。
 笔记类型: 收集笔记
 阐述日期:
 tags:
@@ -23,17 +23,21 @@ cssclasses:
 
 ## NAS SMB 网络磁盘挂载
 
-> Ubuntu 24.04 笔记本挂载内网绿联（UGREEN）NASync DXP4800 NAS（已自带 Tailscale `100.92.228.2`）为 `~/nas-dxp4800`；**局域网优先、挂了走 Tailscale、局域网恢复自动切回**。
-> 技术栈：SMB3（cifs-utils） + Tailscale（已就绪） + systemd oneshot + bash 切换脚本。
+```meta-bind-embed
+[[笔记抬头模块]]
+```
+
+> Ubuntu 24.04 笔记本把绿联 NASync DXP4800 的 `personal_folder` 共享挂到 `~/nas-dxp4800`。`nas-switch prefer` 每次执行时优先检查局域网 SMB，再按需检查 Tailscale。
+> 使用 SMB3（cifs-utils）、Tailscale、systemd oneshot 和 Bash 切换脚本。
 > **用于复现到任何「带 Tailscale 的家用 NAS → Ubuntu 桌面」**。⚠️ 凭据已脱敏（nas-admin 密码占位为 `【已脱敏】`）。
 
 ## 一、原理
 
 ### 要解决的问题
 
-1. 把 NAS 上的 `personal_folder` 共享挂成 `~/nas-dxp4800`，开机自动挂载。
+1. 开机时尝试将 NAS 上的 `personal_folder` 共享挂到 `~/nas-dxp4800`。
 2. 笔记本在不同网络下（家里 / 公司 / 咖啡厅）都能访问同一份 NAS 数据。
-3. 局域网 SMB 走直连（最快，1ms），远程走 Tailscale（穿墙，几十 ms），局域网恢复后自动切回。
+3. 局域网 SMB 优先直连，远程可走 Tailscale。恢复局域网连接后，运行 `nas-switch prefer` 可切回直连。
 4. NAS 关 SMB 服务时不能误挂、不能阻塞开机。
 
 ### 流程
@@ -50,6 +54,8 @@ cssclasses:
                   ~/nas-dxp4800 → 当前是 LAN 还是 TS，看 nas-switch status
 ```
 
+Ubuntu 的 `nas-switch.service` 在开机时尝试一次。若两条路径当时都不可达，服务会跳过挂载。换网后可以手动运行 `nas-switch prefer` 重新探测。
+
 ### 关键设计
 
 - **凭据分离**：密码放 `/etc/samba/nas-dxp4800.cred`（600 root），fstab / 脚本都用 `credentials=...` 引用，不留明文在共享配置。
@@ -64,7 +70,7 @@ cssclasses:
 ```bash
 #!/bin/bash
 # nas-switch.sh — 智能切换 ~/nas-dxp4800 的后端(局域网 IP / Tailscale IP)
-# 优先局域网,挂了走 Tailscale,局域网恢复再切回
+# 每次执行 prefer 时先探测局域网 SMB 端口，再按需探测 Tailscale
 # 不用 fstab(避免同 target 双 entry),靠 mount -t cifs 命令挂
 set -u
 
@@ -312,9 +318,9 @@ nas-switch status   # 看当前是局域网还是 Tailscale
 
 ### 6. NAS LAN 突然 ping 不通
 
-**现象**：Tailscale 仍可连 NAS，但 `192.168.66.170:445` ping 超时。
+**现象**：Tailscale 仍可连 NAS，但直连 `192.168.66.170` 的 TCP 445 端口超时。
 **原因**：NAS 网线 / WiFi 抖动、换网段、或路由器故障。
-**解决**：当前 `nas-switch` 自动检测 LAN 不可达时会切到 Tailscale，挂载点不丢。但要**真查 NAS 物理层**，不能一直靠 Tailscale 续命。
+运行 `nas-switch prefer` 后，脚本会检查 Tailscale 的 SMB 端口，可达时使用原挂载点重新挂载。若已接回原局域网但直连仍超时，再检查 NAS 网线和路由器。
 
 ### 7. `sudo` 密码含特殊字符，heredoc 喂密码失败
 
@@ -610,6 +616,24 @@ cat /etc/ssh/sshd_config | grep -i auth  # 看 sshd 用哪种认证
 - 官方视频：[DXP4800 系列安装使用](https://www.ugnas.com/video-detail/id-17.html) · [M.2 硬盘安装（B站官方）](https://www.bilibili.com/video/BV1oNy3Y5EGc) · [2.5 寸硬盘安装（B站官方）](https://www.bilibili.com/video/BV1AA28YjEkr)
 - 官方图文：[硬盘安装助手](https://www.ugnas.com/tutorial-detail/id-145.html) · [创建存储池与存储空间](https://www.ugnas.com/faq-detail/id-2.html) · [存储模式/RAID 详解](https://www.ugnas.com/tutorial-detail/id-218.html) · [逐盘换大盘扩容（盘位已满时）](https://www.ugnas.com/tutorial-detail/id-148.html) · [SSD 缓存创建](https://support.ugnas.com/detail/article/zh-CN/415)
 - 合集 / 民间：[绿联官方入门教程合集](https://support.ugnas.com/detail/article/zh-CN/669) · [绿联论坛·存储使用与管理版块](https://club.ugnas.com/forum.php?mod=forumdisplay&fid=12)
+
+## 十一、换网后恢复挂载（2026-12-03）
+
+2026-12-02 开机时，`nas-switch.service` 记录「两个后端都不可达，跳过」。本机随后换回 NAS 所在的局域网，挂载点仍为空。
+
+- **确认地址**。`dxp4800-fddb.local` 仍解析到 `192.168.66.170`，该地址的 TCP 445 端口可达。Tailscale 节点 `100.92.228.2` 当时离线。
+- **恢复挂载**。按原有 CIFS 参数手动挂载 `//192.168.66.170/personal_folder` 到 `~/nas-dxp4800`。`nas-switch status` 显示局域网模式，临时文件写入、读回和删除均成功。
+- **发送访问路径**。`dy` 目录的 SMB 地址为 `smb://192.168.66.170/personal_folder/dy`。飞书邮件仅发送目录路径，已确认投递成功。
+
+换网后可用以下命令检查地址、端口和挂载状态。`nas-switch prefer` 会重新选择可达路径。
+
+```bash
+getent ahostsv4 dxp4800-fddb.local
+nc -zvw 2 192.168.66.170 445
+journalctl -b -u nas-switch.service --no-pager
+nas-switch prefer
+nas-switch status
+```
 
 ## 相关
 
