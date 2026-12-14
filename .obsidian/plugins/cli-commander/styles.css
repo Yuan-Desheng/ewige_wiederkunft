@@ -2807,3 +2807,210 @@
     border-top: 1px solid var(--background-modifier-border);
     padding-top: 6px;
 }
+
+/* DSH Web one-click installer milestones */
+.dsh-web-install-modal {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.dsh-web-install-modal h2 {
+    margin-top: 0;
+}
+.dsh-web-install-stage {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px;
+    font-size: 14px;
+    color: var(--text-normal);
+}
+.dsh-web-install-stage::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--interactive-accent);
+    box-shadow: 0 0 0 3px var(--background-modifier-border);
+}
+.dsh-web-install-milestones {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px 6px;
+    overflow: hidden;
+}
+.dsh-web-install-milestones::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 50%;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--background-modifier-border);
+    transform: translateY(-50%);
+}
+.dsh-web-install-line-fill {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 50%;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--interactive-accent);
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+}
+.dsh-web-install-dot {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--background-primary);
+    border: 2px solid var(--background-modifier-border);
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.dsh-web-install-dot.is-done {
+    background: var(--interactive-accent);
+    border-color: var(--interactive-accent);
+}
+.dsh-web-install-dot.is-active {
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 3px var(--background-modifier-border);
+    animation: dsh-web-install-pulse 1.4s ease-in-out infinite;
+}
+.dsh-web-install-dot.is-failed {
+    border-color: var(--text-error);
+    background: var(--text-error);
+}
+@keyframes dsh-web-install-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+.dsh-web-install-meta {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.dsh-web-install-modal button {
+    margin-top: 14px;
+}
+.dsh-web-ribbon-icon .svg-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* DSH Web preflight checks */
+.dsh-web-preflight-modal {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.dsh-web-preflight-modal h2 {
+    margin-top: 0;
+}
+.dsh-web-preflight-description {
+    margin: 6px 0 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+.dsh-web-preflight-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-secondary);
+    transition: background 0.2s ease, border-color 0.2s ease;
+    box-sizing: border-box;
+}
+.dsh-web-preflight-row.is-checking {
+    background: var(--background-secondary);
+}
+.dsh-web-preflight-row.is-pass {
+    background: rgba(46, 160, 67, 0.11);
+    border-color: rgba(46, 160, 67, 0.35);
+}
+.dsh-web-preflight-row.is-fail {
+    background: rgba(203, 70, 70, 0.11);
+    border-color: rgba(203, 70, 70, 0.35);
+}
+.dsh-web-preflight-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--background-modifier-border);
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 700;
+}
+.dsh-web-preflight-row.is-pass .dsh-web-preflight-icon {
+    color: var(--color-green);
+    background: rgba(46, 160, 67, 0.16);
+}
+.dsh-web-preflight-row.is-fail .dsh-web-preflight-icon {
+    color: var(--color-red);
+    background: rgba(203, 70, 70, 0.16);
+}
+.dsh-web-preflight-body {
+    flex: 1;
+    min-width: 0;
+}
+.dsh-web-preflight-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-normal);
+    line-height: 1.4;
+}
+.dsh-web-preflight-detail {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.dsh-web-preflight-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+    flex: 0 0 auto;
+}
+.dsh-web-preflight-actions button,
+.dsh-web-preflight-footer button {
+    font-size: 11px;
+    padding: 3px 8px;
+    height: auto;
+}
+.dsh-web-preflight-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--background-modifier-border);
+}
+.dsh-web-preflight-footer .mod-cta:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
