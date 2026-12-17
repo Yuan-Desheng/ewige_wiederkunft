@@ -97,6 +97,15 @@
       "y": 1650,
       "width": 440,
       "height": 500
+    },
+    {
+      "id": "note-1797492726499-1217",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/工作领域/收集/C 样机树莓派首次启动与 SSH 登录.md",
+      "x": 490,
+      "y": 1650,
+      "width": 440,
+      "height": 500
     }
   ]
 }

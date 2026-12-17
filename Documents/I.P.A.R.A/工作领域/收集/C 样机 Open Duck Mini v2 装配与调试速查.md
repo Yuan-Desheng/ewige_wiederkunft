@@ -105,6 +105,15 @@ cssclasses:
 2. **把动力线和数据线分开。** 原 C12 设 5 V 给树莓派，新增稳压设 6 V，带配电块给右腿 10–14、左腿 20–24、头颈 30–33 分路供电。C2 绿色端子从 6 V 配电取电，舵机口只引 D，V 留空，负极经配电共地。各组供电引线和接头按该组电流核对，必要时分段注电。 [微雪 FAQ](https://docs.waveshare.com/Bus_Servo_Adapter_A/FAQ) · [官方舵机 ID](https://github.com/apirrone/Open_Duck_Mini/blob/b23317a485b3cec7d8417f352478778b3475173c/docs/configure_motors.md#configure-the-motors)
 3. **按 2S 实际负载选稳压。** 好盈 UBEC 10A 2–6S，编号 30603000，支持 6.0 V，厂标持续 10 A / 瞬时 20 A。作为整机试装候选。C001 在 6 V 额定负载下每只 0.5 A，14 只合计约 7 A，起动和卡滞可高于此值。用限流台源先测 5 V 与 6 V 输出，再架空逐组测，最后记录站立、起步的电流峰值和最低电压。换接电池后再复核低电量时的稳压余量与电池线束温升，确认后定型。 [好盈 30603000](https://www.hobbywing.com/products/ubec-10a-2-6s152) · [飞特规格书第 3 页](https://files.seeedstudio.com/wiki/reComputer-Jetson/lerobot/STS3215-C001-20230624.pdf#page=3)
 
+### 树莓派系统卡与首次启动
+
+登录命令、现场验证结果和同事授权方法见 [[C 样机树莓派首次启动与 SSH 登录]]。
+
+- 2026-12-17 用 C5 32 GB 卡写入 [Raspberry Pi OS Lite 64 位 Trixie](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-12-16/)，回读通过。按 [Open Duck 手动安装路线](https://github.com/apirrone/Open_Duck_Mini_Runtime/tree/v2#raspberry-pi-zero-2w-setup)准备系统，尚未安装机器人程序。
+- 复现时选 Zero 2 W，全新卡先核对容量与原文件，配置主机名、用户名均为 `openduck`，CN、Asia/Shanghai，2.4 GHz Wi-Fi 与 SSH 公钥。网络凭据不入库，首启配置镜像不外传。双频同名时确认存在 2.4 GHz 广播。
+- 首启前断开电池、UBEC 和外设。插卡后用独立 5 V 电源接 PWR IN，等待几分钟，执行 `ssh openduck@openduck.local`。登录后用 `cloud-init status --long` 和 `df -h /` 核实初始化与扩容。
+- 2026-12-17 首启实测通过。首次解析失败后稍等再试，连续两次成功登录 Raspberry Pi Zero 2 W Rev 1.0。无线频率 2462 MHz，SSH 运行且已设开机启动，初始化状态为 `done`，根分区 29G、可用 26G。尚无 `/dev/i2c-1`，下一步启用 I²C 并检测 BNO055。
+
 ### 视频与网页排查
 
 - **从开箱看到装好。** Back to Engineering 视频开头约 0:08–0:20 提到 3D 模型、接线图、装配说明和代码，入口见上表。视频展示了实装过程，细节配合固定版配图。 [YouTube 实装视频](https://www.youtube.com/watch?v=tt-g_fi-eGU&t=8s)
