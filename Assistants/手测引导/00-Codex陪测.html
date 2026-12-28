@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex 手动测试引导</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.7 "Microsoft YaHei",sans-serif;margin:0;background:#f1f5f4;color:#15353c}
+main{max-width:740px;padding:36px 20px;margin:auto}h1{font-size:29px;line-height:1.35;margin:6px 0 14px}h2{font-size:19px;margin:0 0 12px}p{margin:6px 0 14px}
+section{background:white;border:1px solid #cddfdd;border-radius:15px;padding:22px;margin-top:18px}
+small{font-size:14px;color:#426166}strong{color:#075951}code,textarea{display:block;width:100%;font:15px/1.65 Consolas,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;padding:12px;background:#f3f7f6;border-radius:8px;border:1px solid #cedfdc;color:#163739}
+button{border:1px solid #117465;background:white;color:#075951;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;margin:10px 8px 0 0}
+button.main{background:#075e54;color:white}button:hover{box-shadow:0 2px 8px #155e5433}textarea{resize:vertical}#msg{color:#075e54;min-height:28px}
+header{border-top:5px solid #147466;padding-top:16px}ul{margin:0;padding-left:22px}li{margin-bottom:5px}
+@media(max-width:480px){main{padding:16px 12px}section{padding:15px}h1{font-size:24px}}
+</style>
+<main><header><small>手动复测　 /　 本机操作</small><h1>你来操作，Codex 一次带一步</h1>
+<p>在这台电脑上打开 Codex，按下面两步开始。这个页面只负责复制文字，不会启动软件或提交结果。</p></header>
+<section><h2>1　把这个文件夹作为 Codex 项目打开</h2>
+<code id="folder"></code><button id="path">复制文件夹路径</button>
+<p><small>在文件夹选择窗口按 Ctrl+L，粘贴路径，回车后选中该文件夹。如果已经打开这个项目，直接新建对话。</small></p>
+<h2>2　复制下面的话，粘贴到新对话并发送</h2>
+<textarea id="ask" readonly rows="4" aria-label="发给 Codex 的文字"></textarea>
+<button id="copy" class="main">复制给 Codex</button><button id="resume">复制续测提示</button>
+<div id="msg" role="status" aria-live="polite"></div>
+<small>打开了正确的项目后，也可以直接输入 <strong>开始手测</strong> 或 <strong>继续手测</strong>。</small>
+</section>
+<section><h2>对话时可以这样说</h2><ul>
+<li><b>好了</b>　刚才的操作完成了，请告诉我下一步。</li>
+<li><b>卡住了</b>　请帮我找位置。也可以发模拟件局部截图。</li>
+<li><b>暂停</b>　保存断点，下次说“继续手测”。</li>
+<li><b>汇总</b>　整理通过项、差异和未测项，先不发邮件。</li>
+</ul><small>需要核对时直接说出实际显示。Codex 在同目录的“手测记录”里记进度，网页勾选单独保存。</small></section></main>
+<script>
+const el=id=>document.getElementById(id)
+const raw=decodeURIComponent(new URL('.',location.href).pathname)
+const root=location.protocol==='file:'&&/^\/[A-Za-z]:\//.test(raw)?raw.slice(1,-1).replaceAll('/',String.fromCharCode(92)):'包含 AGENTS.md 和本轮手测.txt 的复测文件夹'
+el('folder').textContent=root
+const promptFor=resume=>(resume?'继续手测。先核对上次断点。':'开始手测。有断点就接着做，否则从第一版开始。')+'请读「'+root+'」里的 AGENTS.md 和本轮手测.txt。我亲手操作，你只提示一个动作就停下等我回复，帮我记录实际结果。不要代跑测试或发邮件。'
+el('ask').value=promptFor(false)
+async function copy(path,resume){
+ const box=el('ask')
+ if(!path)box.value=promptFor(resume)
+ const text=path?root:box.value
+ try{await navigator.clipboard.writeText(text);el('msg').textContent=path?'路径已复制。':'已复制。请粘贴到 Codex 对话框并发送。'}
+ catch{if(!path){box.focus();box.select()}else{const r=document.createRange();r.selectNodeContents(el('folder'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+ el('msg').textContent='文字已选中，请按 Ctrl+C 复制。'}
+}
+el('path').onclick=()=>copy(true,false)
+el('copy').onclick=()=>copy(false,false)
+el('resume').onclick=()=>copy(false,true)
+</script></html>
