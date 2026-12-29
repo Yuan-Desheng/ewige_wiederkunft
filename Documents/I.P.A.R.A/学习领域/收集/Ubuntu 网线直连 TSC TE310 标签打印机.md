@@ -74,7 +74,7 @@ Path('TE310.ppd').write_text(p)
 
 ## 安装与验证
 
-尺寸参数为标签宽度和进纸方向的长度，单位为毫米。40 × 30 为示例。使用具备打印机管理权限的账号运行。
+尺寸参数为标签宽度和进纸方向的长度，单位为毫米。本次为 40 × 30。使用具备打印机管理权限的账号运行。
 
 ```bash
 /usr/lib/cups/daemon/cups-driverd cat drv:///sample.drv/zebra.ppd > base.ppd
@@ -92,4 +92,4 @@ lpstat -p TSC_TE310
 
 ## 排障
 
-CUPS 完成只说明数据已送出。首次实机测试时队列已完成，打印机返回状态字节 `08`，表示碳带耗尽或未检测到。参考 [TSC 指令手册的状态查询表](https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf) 和 [装带演示](https://www.youtube.com/watch?v=Hbude_-6w-0)。先确认带头贴在回收筒上、齿轮和纸筒同步转动、打印头下方的黑带平整，检查是否自动补打，避免重复提交。
+CUPS 完成只说明数据已送出。首次实机测试时队列已完成，简略查询 `<ESC>!?` 返回 `08`。详细查询 `<ESC>!S` 返回 `E@@H`，末位 `H` 为卡带，`D` 才是碳带耗尽。参考 [TSC 指令手册的状态查询表](https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf#page=148) 和 [装带演示](https://www.youtube.com/watch?v=Hbude_-6w-0)。先确认带头贴在回收筒上、齿轮和纸筒同步转动、打印头下方的黑带平整，检查是否自动补打，避免重复提交。
