@@ -22,7 +22,13 @@ cssclasses:
 [[笔记抬头模块]]
 ```
 
-关联 [[AI 幼儿园项目]]、[[机智视达办公网络拓扑（现状与改造方案）]] 和 [[NAS SMB 网络磁盘挂载]]。TK-SEA 双账号权限和公司远端最近核对于 2026-12-14。
+关联 [[AI 幼儿园项目]]、[[机智视达办公网络拓扑（现状与改造方案）]] 和 [[NAS SMB 网络磁盘挂载]]。TK-SEA 双账号权限和公司远端最近核对于 2026-12-14。公司 Gitea 连通性最近核对于 2026-12-15（AI First 仓库）。
+
+### 新开发机的 Git 身份核验（2026-12-16）
+
+- 新 Mac 的系统登录名与 Git 账号可以不同。先备份用户 Git 配置、SSH 配置和项目本地配置，再复用本机已登记的个人专用密钥，无需从别的机器迁移私钥。
+- 在当前 macOS 用户范围内将 Git 默认提交显示名设为 `yuandesheng`，邮箱使用本人公司邮箱。SSH 规则只匹配公司 Git 主机、服务账号和端口，项目通过 `core.sshCommand` 显式选择同一密钥，保留主机指纹校验。其他仓库有本地覆盖时需单独核对。
+- 在项目目录用 `git var GIT_AUTHOR_IDENT` 和 `git var GIT_COMMITTER_IDENT` 检查有效署名，再用 SSH 身份回显核实远端账号。AI First 已通过远端分支读取、拉取预演与推送预演。没有实际提交或推送，分支保护仍以真实推送时的服务端校验为准。
 
 ### 当前工作目录
 
@@ -48,6 +54,12 @@ git -C "$repo" fetch origin
 git -C "$repo" status --short --branch
 git -C "$repo" rev-list --left-right --count master...origin/master
 ```
+
+### AI First 固定资产开发（2026-12-15）
+
+- 在 Mac 的 Codex 中打开 `/Users/yuandesheng/code/aifirst-enterprise`，与 TK-SEA 和机器人项目同级。项目与 Git 元数据属于 `yuandesheng`。开发资料和《第一期开发提示词.md》在同级的 `aifirst-enterprise-notes/`。原检出和原资料保存在 `/Users/cuizhanwei/code/.archive/2026-12-15/ai-first-relocation/`。
+- 本次从 `origin/main` 的 `cac41ff` 接续 `codex/fixed-assets-sandbox`，三个初稿仍未提交。仓库内单独配置提交署名。桌面账号通过项目目录的继承 ACL 和仅限该仓库的 Git 信任设置工作，用其已有的专用 SSH 身份验证了远端拉取。仓库所有者账号直接连接 Gitea 的公钥认证未通过，未迁移私钥或测试推送。
+- 在新路径重建 Python 3.12 环境，安装依赖时使用 `uv pip install --link-mode copy` 让新文件继承目录权限。两个账号各完成 227 项回归。切换账号运行测试时检查 `test_s81_mainline.py` 的四个固定临时日志文件，前一账号的私有文件可能导致权限错误。仅归档确认来自本次测试的日志。
 
 ### 公司 Gitea 地址与同步故障（2026-12-09 至 10）
 

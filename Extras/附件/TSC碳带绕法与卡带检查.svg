@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1340" viewBox="0 0 1080 1340">
+<defs>
+<style>text{font-family:'Noto Sans CJK SC',sans-serif;fill:#132f44;font-size:30px;font-weight:bold}.title{font-size:45px}.s{font-size:34px}.p{font-size:27px;font-weight:400;fill:#3a5364}.sm{font-size:25px}.g{fill:#007657}.r{fill:#be3522}.b{fill:#1261a0}.w{fill:white}.lead{fill:none;stroke:#327099;stroke-linecap:round;stroke-width:3.5;stroke-linejoin:round}</style>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#0e1821"/><stop offset=".25" stop-color="#4b5865"/><stop offset=".48" stop-color="#25303d"/><stop offset=".86" stop-color="#0c121d"/><stop offset="1" stop-color="#192633"/></linearGradient>
+<linearGradient id="grey" x2="0" y2="1"><stop stop-color="#a4b5c4"/><stop offset=".4" stop-color="#f3f8fb"/><stop offset="1" stop-color="#8696a5"/></linearGradient>
+<linearGradient id="gr" x2=".95" y2=".2"><stop stop-color="#9de84c"/><stop offset="1" stop-color="#48aa44"/></linearGradient>
+<g id="hub"><circle r="28" fill="#73c852" stroke="#2d8241" stroke-width="4"/><circle r="17" fill="#9de26b"/><path d="M-9 0H9" stroke="#23723f" stroke-width="7" stroke-linecap="round"/></g>
+</defs>
+<rect width="1080" height="1340" fill="#ebf1f5"/>
+<text x="42" y="67" class="title">TE310  ｜  黑色碳带怎么绕？</text>
+<rect x="821" y="23" width="218" height="58" rx="14" fill="#ffdfad"/>
+<text x="930" y="63" text-anchor="middle" style="fill:#804007">先关机检查</text>
+<rect x="30" y="107" width="1020" height="513" rx="25" fill="white"/>
+<text x="66" y="164" class="s">①  正面看，和你最新照片方向一样</text>
+<g>
+<rect x="235" y="199" width="610" height="226" rx="28" fill="#172532"/>
+<rect x="251" y="204" width="578" height="32" rx="9" fill="#3c4d59"/>
+<path d="M249 355H816L910 515L887 545H184L169 517Z" fill="#334757"/>
+<path d="M283 394H795L847 516H226Z" fill="#1c2a36"/>
+<rect x="267" y="260" width="540" height="65" rx="17" fill="url(#grey)"/>
+<rect x="306" y="240" width="468" height="111" rx="15" fill="url(#ink)" stroke="#54616d" stroke-width="2"/>
+<rect x="286" y="232" width="38" height="126" rx="8" fill="url(#gr)"/>
+<path d="M284 232V358" stroke="#65c446" stroke-width="15" stroke-dasharray="11 7"/>
+<rect x="224" y="491" width="624" height="36" rx="14" fill="url(#grey)"/>
+<path d="M470 352H611L638 565H442Z" fill="#e4f0f7" stroke="#90a8bb" stroke-width="2"/>
+<path d="M469 363H611L620 440H461ZM460 447H621L634 539H448ZM448 546H634L636 564H445Z" fill="white" stroke="#c8d6df" stroke-width="1.5"/>
+<rect x="281" y="361" width="518" height="40" rx="12" fill="url(#ink)" stroke="#495967" stroke-width="3"/>
+<path d="M397 418H451V477H397Z M630 418H683V477H630Z" fill="#2f9549"/>
+<path d="M412 426H476V461H412Z M606 426H667V461H606Z" fill="url(#gr)" stroke="#388947" stroke-width="2"/>
+<path d="M731 474Q733 411 781 411Q822 412 828 474Z" fill="url(#gr)" stroke="#339054" stroke-width="4"/>
+<path d="M734 461Q742 396 791 419Q812 428 821 464" fill="none" stroke="#83db52" stroke-width="12" stroke-dasharray="6 5"/>
+<text x="552" y="308" class="w" text-anchor="middle">黑色供带卷</text>
+<path d="M538 471V517M524 506L538 521 552 506" fill="none" stroke="#1471ad" stroke-linecap="round" stroke-width="7"/>
+</g>
+<text x="64" y="255" class="g">供带端</text>
+<text x="64" y="295" class="p">看它放带</text>
+<path d="M197 287H300" class="lead" style="stroke:#007657"/><circle cx="300" cy="287" r="7" fill="white" stroke="#007657" stroke-width="4"/>
+<text x="63" y="415" class="g">导纸夹</text>
+<path d="M166 407L230 447H432" class="lead" style="stroke:#007657"/><circle cx="432" cy="447" r="6" fill="white" stroke="#007657" stroke-width="4"/>
+<text x="935" y="395" text-anchor="middle" class="g">调纸宽</text>
+<path d="M782 446H934V410" class="lead" style="stroke:#007657"/><circle cx="782" cy="446" r="6" fill="white" stroke="#007657" stroke-width="4"/>
+<text x="540" y="598" text-anchor="middle" class="p">白纸已穿过两只小绿夹。要转的回收轮在翻起组件的另一面。</text>
+<rect x="30" y="644" width="1020" height="660" rx="25" fill="white"/>
+<text x="66" y="702" class="s">②  从侧面看，合上时黑带必须压在纸上</text>
+<text x="66" y="751" class="r">红线代表黑色碳带</text><text x="378" y="751" class="p">沿箭头经过打印头底面，卷到棕色空筒。</text>
+<path d="M96 1016H963" stroke="#e5eef4" stroke-width="3" stroke-dasharray="7 10"/>
+<text x="255" y="817" text-anchor="middle" class="g">回收筒</text>
+<text x="806" y="817" text-anchor="middle">黑色供带卷</text>
+<circle cx="255" cy="913" r="68" fill="#152738"/>
+<circle cx="255" cy="913" r="57" fill="#d7a164" stroke="#97632d" stroke-width="3"/>
+<circle cx="255" cy="913" r="39" fill="#9b622e"/>
+<use xlink:href="#hub" x="255" y="913"/>
+<circle cx="806" cy="937" r="98" fill="#14212d"/>
+<circle cx="806" cy="937" r="81" fill="#263545" stroke="#45566a" stroke-width="4"/>
+<circle cx="806" cy="937" r="56" fill="none" stroke="#526275" stroke-width="3"/>
+<use xlink:href="#hub" x="806" y="937"/>
+<path d="M400 878H660V956L574 1043H485L400 956Z" fill="#d9e4ea" stroke="#90a5b4" stroke-width="3"/>
+<path d="M465 1015H595L572 1044H488Z" fill="#33475a"/>
+<text x="530" y="950" text-anchor="middle" class="s">打印头</text>
+<path d="M857 850A100 100 0 0 1 823 1036L590 1056H468L224 975A69 69 0 0 1 198 872" stroke="#dc412c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M699 1027L658 1050L703 1065Z M361 1000L317 1006L348 1038Z M162 939L185 898L203 940Z" fill="#dc412c"/>
+<text x="68" y="871" class="g">轻转</text><path d="M134 860L187 842 205 860" class="lead" style="stroke:#007657"/>
+<circle cx="530" cy="1143" r="62" fill="#40596c"/><circle cx="530" cy="1143" r="32" fill="url(#grey)"/>
+<rect x="110" y="1069" width="853" height="14" rx="4" fill="#eaf6ff" stroke="#197ab7" stroke-width="3"/>
+<path d="M118 1057L78 1076L118 1095Z" fill="#197ab7"/>
+<text x="82" y="1141" class="b">出纸口</text>
+<text x="390" y="1141" class="p">胶辊</text><path d="M454 1132H477" class="lead"/>
+<text x="823" y="1140" text-anchor="middle" class="b">标签面朝上</text>
+<rect x="57" y="1221" width="966" height="63" rx="15" fill="#e5f5ee"/>
+<text x="540" y="1263" text-anchor="middle" class="g">轻转回收筒，供带卷应跟着转，黑带平整无皱。卡住就停。</text>
+</svg>

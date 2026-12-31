@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1510" viewBox="0 0 1080 1510">
+<defs>
+<style>text{font-family:'Noto Sans CJK SC',sans-serif;font-size:31px;fill:#122e43;font-weight:700}.title{font-size:47px}.sec{font-size:36px}.note{font-size:28px;font-weight:400;fill:#395368}.sm{font-size:25px}.blue{fill:#075cad}.w{fill:#fff}.gr{fill:#067453}.red{fill:#b63722}.mono{font-family:'DejaVu Sans Mono',monospace;fill:#101820;font-size:19px}.line{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+<linearGradient id="roller" x2="0" y2="1"><stop stop-color="#5a6976"/><stop offset=".22" stop-color="#a6b6c4"/><stop offset=".5" stop-color="#d6e0e6"/><stop offset="1" stop-color="#8394a3"/></linearGradient>
+<linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#a8e762"/><stop offset="1" stop-color="#51be45"/></linearGradient>
+<g id="clip">
+<rect x="-56" y="-32" width="56" height="94" rx="8" fill="#2e8738"/>
+<path d="M-52 -38H36Q43 -38 43 -29L39 24Q39 32 31 32H-54Q-62 32 -62 24L-58 -29Q-58 -38 -52 -38Z" fill="url(#leaf)" stroke="#277e35" stroke-width="3"/>
+<path d="M-49 -28H32M-49 -20H32M-49 -12H32" stroke="#398e39" stroke-width="3.5"/>
+</g>
+<g id="arrow"><path d="M0 -7H71V-21L105 0 71 21V7H0Z" fill="#b5ef79"/></g>
+<g id="strip">
+<rect x="0" y="0" width="344" height="496" rx="3" fill="#d7e1e7"/>
+<rect x="12" y="1" width="320" height="239" rx="11" fill="white" stroke="#a9bdcb" stroke-width="2"/>
+<rect x="12" y="256" width="320" height="239" rx="11" fill="white" stroke="#a9bdcb" stroke-width="2"/>
+</g>
+<g id="stamp">
+<rect x="-135" y="-92" width="270" height="184" fill="none" stroke="#263847" stroke-width="2.6"/>
+<g transform="translate(-112 -52.5) scale(5)" fill="#101820"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM14 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM20 20h1v1h-1z"/></g>
+<text class="mono" x="16" y="-22">TE310</text><text class="mono" x="16" y="10">TEST 16</text><rect x="16" y="29" width="89" height="21" fill="#101820"/>
+</g>
+</defs>
+<rect width="1080" height="1510" fill="#ecf2f6"/>
+<text class="title" x="44" y="70">TE310 ｜ 标签怎么对齐？</text>
+<text x="1040" y="65" text-anchor="end" class="note">40 × 30 mm</text>
+<rect x="30" y="111" width="1020" height="552" rx="24" fill="#fff"/>
+<text x="65" y="175" class="sec">①  左右已基本居中，检查两侧有没有空隙</text>
+<text x="66" y="224" class="note">和照片同方向，从上往下看。让纸边贴着导纸夹内侧，纸面保持平整。</text>
+<rect x="60" y="255" width="960" height="308" rx="21" fill="#182736"/>
+<rect x="85" y="269" width="910" height="37" rx="7" fill="#0b141f"/>
+<rect x="87" y="393" width="906" height="24" rx="10" fill="#091420"/>
+<rect x="92" y="459" width="896" height="32" rx="7" fill="url(#roller)"/>
+<rect x="138" y="446" width="805" height="58" rx="16" fill="url(#roller)"/>
+<path d="M128 533H946" stroke="#8496a2" stroke-width="3"/>
+<path d="M150 533V544M190 533V551M230 533V544M270 533V551M310 533V544M350 533V551M730 533V551M770 533V544M810 533V551M850 533V544M890 533V551M930 533V544" stroke="#95a8b6" stroke-width="3"/>
+<rect x="400" y="255" width="280" height="308" fill="#d4dee3"/>
+<path d="M408 255H672V414Q672 423 663 423H417Q408 423 408 414ZM408 563V446Q408 437 417 437H663Q672 437 672 446V563Z" fill="#fff"/>
+<path d="M540 255V563" stroke="#4b90c7" stroke-width="3" stroke-dasharray="9 8"/>
+<rect x="485" y="286" width="110" height="48" rx="12" fill="#e5f3ff"/>
+<text x="540" y="319" text-anchor="middle" class="sm blue">中线</text>
+<path d="M525 489H555V514H571L540 544 509 514H525Z" fill="#1268ad"/>
+<use xlink:href="#clip" transform="translate(400 351)"/>
+<use xlink:href="#clip" transform="translate(680 351) scale(-1 1)"/>
+<use xlink:href="#arrow" transform="translate(209 352)"/>
+<use xlink:href="#arrow" transform="translate(867 352) scale(-1 1)"/>
+<text x="119" y="319" class="w sm">左导纸夹</text>
+<text x="801" y="319" class="w sm">右导纸夹</text>
+<path d="M897 416Q901 337 948 338Q997 343 997 416Z" fill="#3ca13b" stroke="#297a2d" stroke-width="4"/>
+<path d="M902 406Q910 330 954 347Q983 354 990 409" fill="none" stroke="#88db51" stroke-width="14" stroke-dasharray="6 5"/>
+<path d="M950 400L957 584H890" class="line" stroke="#28964b" stroke-width="4"/>
+<circle cx="950" cy="400" r="8" stroke="#188741" stroke-width="4" fill="#fff"/>
+<text x="540" y="614" text-anchor="middle" class="blue">出纸方向</text>
+<text x="905" y="621" text-anchor="middle" class="gr">调宽绿轮</text>
+<text x="85" y="616" class="note">已贴边就不用再拧</text>
+<rect x="30" y="685" width="1020" height="794" rx="24" fill="white"/>
+<text x="65" y="747" class="sec">②  上下跨缝，要校准标签间隙</text>
+<rect x="65" y="776" width="451" height="59" rx="13" fill="#ffebe5"/>
+<text x="290" y="816" text-anchor="middle" class="red">现在 · 二维码被切开</text>
+<rect x="564" y="776" width="451" height="59" rx="13" fill="#ddf5ed"/>
+<text x="789" y="816" text-anchor="middle" class="gr">目标 · 图案在单张内居中</text>
+<use xlink:href="#strip" x="118" y="854"/>
+<use xlink:href="#strip" x="617" y="854"/>
+<use xlink:href="#stamp" x="290" y="1102"/>
+<rect x="118" y="1094" width="344" height="16" fill="#ffd6c9"/>
+<path d="M88 1094H487M88 1110H487" stroke="#ce381c" stroke-width="3.5" stroke-dasharray="9 6"/>
+<path d="M104 1079L129 1102 104 1125ZM476 1079L451 1102 476 1125Z" fill="#ce381c"/>
+<text x="290" y="1276" text-anchor="middle" class="red">红线处是标签间隙</text>
+<use xlink:href="#stamp" x="789" y="975"/>
+<use xlink:href="#stamp" x="789" y="1230"/>
+<path d="M601 1102H977" stroke="#188455" stroke-width="3" stroke-dasharray="10 7"/>
+<rect x="478" y="966" width="123" height="62" rx="15" fill="#e5f3ff"/>
+<text x="539" y="1008" text-anchor="middle" class="blue">GAP</text>
+<path d="M489 1045H568V1030L599 1052 568 1074V1059H489Z" fill="#1268ad"/>
+<text x="540" y="1404" text-anchor="middle">合上打印头，再校准 GAP（间隙）传感器。</text>
+<text x="540" y="1450" text-anchor="middle" class="note">单张高 30 mm，间隙约 2 mm，分开设置。不要用手拉纸对位。</text>
+</svg>

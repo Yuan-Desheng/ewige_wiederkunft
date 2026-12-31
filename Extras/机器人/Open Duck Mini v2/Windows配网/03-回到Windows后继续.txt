@@ -1,0 +1,7 @@
+我已完成读卡器操作，现在在 Windows，请接着验证我的 Open Duck Mini v2 是否能登录。不要重新制作 U 盘或写卡。先问我工具是否显示 READY、是否保存了 Pi host key 指纹、是否断电装回原卡，以及供电和舵机动力隔离是否已确认。缺任何一项请说明下一步，不要猜测成功或让我盲目通电。
+
+确认树莓派已启动、电脑接入同一家庭网后，检查 Windows 是否有 ssh 和原来创建的 duck 钥匙文件，只检查是否存在，不读取私钥。请指导我在自己的 PowerShell 运行
+ssh -o HostKeyAlgorithms=ssh-ed25519 -o IdentitiesOnly=yes -i "$HOME\.ssh\duck" openduck@openduck.local
+由我核对 Pi host key，亲自输入钥匙口令，不要收集密码。身份不符就停下，不能删除旧指纹或关闭校验。只查联网和登录，不启动运动程序。
+
+验证时让电脑和小鸭子都接入家庭局域网。优先用 openduck.local，解析失败再用我从路由器确认的地址。首次连接由我核对树莓派主机指纹，指纹不符或没有可信依据就停下。登录后运行 whoami、hostname、nmcli -t -f DEVICE,TYPE,STATE device status 和 nmcli -t -f NAME,DEVICE connection show --active，前两项应为 openduck，确认 wlan0 已连接 OpenDuck-Home，再由我确认是目标家庭网。报告已验证项、未验证项和下一步，不能把看到设备或工具写卡成功算作登录成功。

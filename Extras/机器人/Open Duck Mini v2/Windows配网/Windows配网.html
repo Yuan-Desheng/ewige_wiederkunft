@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>视达智选 · Windows 电脑给机器鸭配网</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#173348;font:16px/1.6 'Noto Sans CJK SC',sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{background:white;padding:40px 50px;width:210mm;min-height:296mm;margin:14px auto;display:flex;flex-direction:column;break-after:page}section:last-child{break-after:auto}header{padding:10px 0;border-top:6px solid #007571;letter-spacing:1px;font-weight:bold;color:#007571}span{float:right}h1{font-size:29px;line-height:1.35;margin:8px 0 6px}h2{font-size:19px;color:#006965;margin:15px 0 3px}p{margin:3px 0 6px}pre{background:#11354c;color:white;font:14px/1.6 'DejaVu Sans Mono',monospace;white-space:pre-wrap;margin:6px 0 9px;padding:11px 13px;border-radius:5px}aside{background:#fff2dd;border-left:4px solid #d58b27;padding:10px 14px;margin:9px 0}a{color:#006965}footer{border-top:1px solid #c3d5de;padding-top:9px;font-size:13px;margin-top:auto;color:#47667b}code{font-family:'DejaVu Sans Mono',monospace;font-size:14px}strong{color:#006965} @media print{section{margin:0}}
+/* duck */
+pre{font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+nav{padding:13px 16px;background:#e6f6f4;margin:9px 0;color:#005d59}
+section{min-height:296mm;font-size:15.5px;line-height:1.52}h2{margin-top:12px}pre{padding:9px 12px}
+small{font-size:13px;color:#466276}
+</style>
+<section><header>视达智选　/　Open Duck Mini v2 <span>01　开始　/　05</span></header><h1>让小鸭子连上家里的 Wi-Fi</h1>
+<p>准备好 Windows 电脑、USB 读卡器和小鸭子的 32 GB 原卡。家里需要有可见的 2.4 GHz 无线网，使用 WPA2 个人密码。先不用做启动 U 盘。</p>
+<nav><strong>首选</strong>　Windows + Agent　　看第 2、3 页 → 第 5 页登录<br>
+<strong>备用</strong>　Ubuntu 启动 U 盘　看第 2、4 页 → 第 5 页登录</nav>
+<h2>1　解压文件，先让 Agent 检查电脑</h2>
+<p>右键 ZIP，选择“全部解压”，放进电脑本地的新文件夹。打开 <b>00-先读我.txt</b>，把标好的那段话复制给你自己的 Agent，让它打开解压目录。若它看不到文件，就把读卡器笔记和 01 提示词给它。</p>
+<h2>2　先把两件事分清楚</h2>
+<p>第一件事是让小鸭子记住你家的 Wi-Fi。第二件事是让它认得你的电脑，这样你就能远程登录。工具会在卡上登记电脑的公钥，并保留原来的系统和程序。</p>
+<aside><b>小鸭子的原卡不要格式化。</b> 先正常关机并断电，再取卡。建议先备份。电脑弹出初始化、修复、格式化时都点取消。不确定如何关机或取卡时，请先联系店铺。</aside>
+<h2>3　谁来操作</h2>
+<p><strong>Agent</strong>　检查电脑、读卡器和两分区，解释每一步，把要运行的命令交给你。它不能替你确认哪张卡可以写。</p>
+<p><strong>你本人</strong>　插拔设备、确认安装和共享、核对指纹，在自己的私密终端输入口令和写入确认。输入密码时屏幕不会显示字符。</p>
+<h2>4　什么时候要停</h2>
+<p>卡片身份、容量、脚本摘要或指纹有问题，或显示 STOP，就暂停并联系店铺。只有电脑或读卡器不兼容时才换备用方案。请勿把密码、私钥、原卡镜像或含凭据的截图发到聊天里。</p>
+<footer>首次配置请从第 2 页开始。04 热点提示词仅适用于已有专属热点和已授权电脑的用户。</footer></section>
+<section><header>视达智选　/　Open Duck Mini v2 <span>02　两种方案共用　/　05</span></header><h1>先让小鸭子认得你的电脑</h1>
+<p>在解压文件夹的空白处右键，选“在终端中打开”，使用 Windows PowerShell。让 Agent 按配网笔记核对两份脚本的 SHA256，再运行只读检查。</p>
+<pre>.\Check-Windows.ps1</pre>
+<p>电脑限制脚本时，请按笔记逐项检查，不用改安全策略。没有 ssh 或 ssh-keygen 时，在 Windows 的“可选功能”添加 OpenSSH 客户端。</p>
+<h2>1　看看电脑有没有现成的钥匙</h2>
+<pre>Test-Path "$HOME\.ssh\duck"
+Test-Path "$HOME\.ssh\duck.pub"</pre>
+<p>两行都显示 True 且是你的钥匙，跳到第 3 步。只有一行 True 或不清楚来源，请停下。两行都显示 False 才做下一步。</p>
+<h2>2　生成一对钥匙，只需做一次</h2>
+<pre>New-Item -ItemType Directory -Force "$HOME\.ssh" | Out-Null
+ssh-keygen -t ed25519 -C duck -f "$HOME\.ssh\duck"</pre>
+<p>自己设置并记住钥匙口令。遇到覆盖提示请拒绝。<b>没有 .pub 后缀的 duck 是私钥，只留在这台电脑里。</b></p>
+<h2>3　拍下电脑公钥指纹，复制公钥</h2>
+<pre>ssh-keygen -lf "$HOME\.ssh\duck.pub"</pre>
+<p>拍下 SHA256 开头的指纹。确认解压文件夹里没有同名文件后，把公钥放进解压文件夹，和 duck_wifi.py 放在一起。</p>
+<pre>Copy-Item -LiteralPath "$HOME\.ssh\duck.pub" -Destination .\duck.pub</pre>
+<nav><b>Windows key</b>　电脑公钥指纹，写卡前核对。<br><b>Pi host key</b>　树莓派主机指纹，稍后工具会显示，登录时核对。</nav>
+<p>两组指纹用途不同，分别保存。若首选路线不兼容，转备用时仍用这一对钥匙。</p>
+<footer>接下来优先看第 3 页。需要使用备用方案时，先把这份 PDF 存到手机。</footer></section>
+<section><header>视达智选　/　Open Duck Mini v2 <span>03　首选　/　05</span></header><h1>Windows + Agent，不用启动 U 盘</h1>
+<p>把 <b>01-Windows首选提示词.txt</b> 给 Agent。让它按读卡器笔记带你做。WSL 2 是 Windows 里的 Linux 环境，usbipd-win 能把读卡器暂时交给它。</p>
+<h2>1　让 Agent 核对电脑和 USB 读卡器</h2>
+<p>检查 WSL 2 中的 Ubuntu 和 usbipd-win。安装组件有时需要管理员权限和重启，由你确认。只在可信网络、可信电脑上使用。打开 Ubuntu，进入解压目录，保持窗口运行。</p>
+<p>在另一个 PowerShell 窗口中，插读卡器前后各查一次设备列表。核对新增的设备、约 32 GB 的容量及读卡器编号 BUSID。关闭卡上的文件。请 Agent 按笔记记录原共享状态，再绑定并接入该读卡器。</p>
+<pre>usbipd list
+Get-Disk</pre>
+<h2>2　在 Ubuntu 窗口检查原卡</h2>
+<pre>lsblk -p -o NAME,TYPE,SIZE,TRAN,FSTYPE,LABEL,MOUNTPOINTS</pre>
+<p>确认同一张卡上有 bootfs 和 rootfs，两个分区的挂载点都为空。仅看到 USB 设备、没有看到磁盘，先按下方第 4 步释放，再看第 4 页。看到磁盘但身份异常请停下。</p>
+<pre>sudo python3 -I -B ./duck_wifi.py</pre>
+<p>若 sudo 要求口令，输入你在 Ubuntu 设置的口令。看到 <b>CHECK OK</b>，核对 Windows key 和第 2 页拍下的一致，再单独拍下 Pi host key。</p>
+<h2>3　你本人在私密终端写入</h2>
+<pre>sudo python3 -I -B ./duck_wifi.py --apply</pre>
+<p>再次核对两组指纹，输入 YES，再输入 Wi-Fi 名称、两遍密码，确认后输入 SAVE。看到 READY 表示写入和回读已完成。</p>
+<h2>4　把读卡器交还给 Windows</h2>
+<p>再看一次 lsblk，确认分区都未挂载。请 Agent 按笔记解除接入，只撤销本次新增的共享。Windows 重新识别后安全弹出。卸载失败不要强拔。</p>
+<footer>看到 READY 并已安全弹出后，直接看第 5 页。无需重复做备用步骤。</footer></section>
+<section><header>视达智选　/　Open Duck Mini v2 <span>04　备用　/　05</span></header><h1>用另一个 U 盘临时启动 Ubuntu</h1>
+<p>仅在首选路线不兼容时使用。先把 <b>02-Ubuntu备用提示词.txt</b> 给 Agent。确认 WSL 已释放读卡器，并将 PDF 和电脑公钥指纹存到手机。</p>
+<aside><b>制作启动盘会清空选中的盘。</b> 拔下小鸭子的读卡器和其他移动硬盘。只留下一个可以清空的 16 GB 或更大 U 盘。</aside>
+<h2>1　制作启动盘，再准备原卡</h2>
+<p>在 Windows 下载 <a href="https://releases.ubuntu.com/24.04/">Ubuntu Desktop 24.04 LTS</a> 的 AMD64 桌面镜像和 <a href="https://rufus.ie/">Rufus</a>。选中空 U 盘和镜像，核对容量再开始。完成后安全弹出 U 盘。</p>
+<p>插入读卡器，核对原卡，只将 <b>duck_wifi.py 和 duck.pub</b> 复制到 bootfs 最外层。同名文件不要覆盖。安全弹出并拔下读卡器。</p>
+<h2>2　试用 Ubuntu，打开 bootfs</h2>
+<p>插入启动 U 盘，重启电脑，在一次性启动菜单选 U 盘。选 <b>Try Ubuntu / 试用 Ubuntu</b>。不要安装或改安全设置。进入桌面后才插读卡器。</p>
+<p>在“文件”中只打开 bootfs。右键空白处选“在终端打开”。若 rootfs 已挂载，请按笔记先卸载它。无法确定就停下。</p>
+<pre>lsblk -p -o NAME,TYPE,SIZE,TRAN,FSTYPE,LABEL,MOUNTPOINTS
+sha256sum duck_wifi.py</pre>
+<p>确认原卡 bootfs 在 /media/ 下、rootfs 未挂载，脚本摘要与下行一致。</p>
+<pre>94e21fffb7cf9a1bb5f3d8da650676b9e0e77ac288c4d216cb5b9ea2cc08f771</pre>
+<h2>3　先检查，后写入</h2>
+<pre>sudo python3 -I -B ./duck_wifi.py --live</pre>
+<p>看到 CHECK OK，核对电脑公钥指纹，另拍下 Pi host key。确认后才运行下行。</p>
+<pre>sudo python3 -I -B ./duck_wifi.py --live --apply</pre>
+<p>再次核对两组指纹，输入 YES、网络名、两遍密码和 SAVE。看到 READY 后关闭终端和文件窗口，确认 rootfs 已卸载，安全弹出读卡器。关机并按提示拔出 U 盘。</p>
+<footer>回到 Windows 后继续第 5 页。出现 STOP 或卸载失败时请暂停，勿强拔。</footer></section>
+<section><header>视达智选　/　Open Duck Mini v2 <span>05　登录验证　/　05</span></header><h1>从 Windows 登录小鸭子</h1>
+<nav>两条路线都要做这一步。<b>READY</b> 只代表卡已写好。把 <b>03-回到Windows后继续.txt</b> 给 Agent，接下来检查联网和登录。</nav>
+<h2>1　断电装回原卡</h2>
+<p>确认供电和开关接线，确认舵机动力已隔离，再只给树莓派上电。不确定就先联系店铺。等一两分钟，让电脑接入同一个家庭局域网。</p>
+<h2>2　在自己的 PowerShell 登录</h2>
+<p>整条命令是一行。可从 03 提示词中复制。首次连接会出现 SHA256 指纹。</p>
+<pre>ssh -o HostKeyAlgorithms=ssh-ed25519 -o IdentitiesOnly=yes -i "$HOME\.ssh\duck" openduck@openduck.local</pre>
+<aside>请对照写卡时保存的 <b>Pi host key</b>。完全一致才输入 yes。若要求 passphrase，输入电脑钥匙口令。指纹有变化或找不到可信记录时请停止。</aside>
+<h2>3　登录后逐行输入</h2>
+<pre>whoami
+hostname
+nmcli -t -f DEVICE,TYPE,STATE device status
+nmcli -t -f NAME,DEVICE connection show --active</pre>
+<p>前两项都应显示 <b>openduck</b>。确认 wlan0 已连接，活动连接为 OpenDuck-Home，在路由器中确认小鸭子已加入目标网络。用 exit 退出，再登录一次。</p>
+<h2>4　连不上时，先看屏幕上的提示</h2>
+<p><strong>找不到 openduck.local</strong>　打开路由器的已连接设备列表，找到小鸭子的实际 IP 地址，只替换登录命令中 @ 后面的部分。</p>
+<p><strong>连接超时</strong>　确认家里打开了 2.4 GHz，两台设备能互访，未使用隔离的访客网络。无需向公网开放端口。</p>
+<p><strong>Permission denied</strong>　核对账号和电脑钥匙。不要反复猜密码。需要帮助时只发步骤和打码后的报错，不发密码或私钥。</p>
+<footer>视达智选　/　Open Duck Mini v2　·　仅验证联网和 SSH，暂不运行舵机、平衡或行走程序。</footer></section>
+</html>

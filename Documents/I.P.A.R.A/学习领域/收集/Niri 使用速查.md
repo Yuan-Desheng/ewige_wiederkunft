@@ -224,6 +224,26 @@ for w in json.load(sys.stdin):
 | 排障注意 | `wtype`/`ydotool` 等**虚拟键盘不触发 niri 键位**（直达到客户端），不能用它们做 inhibit 的行为验证；`niri msg -j windows` 也不显示 inhibit 状态 |
 | 误改列宽恢复 | 预设循环只有 4 档（1/4→1/3→1/2→2/3）**不含全宽**，CLI 恢复全宽用 `niri msg action set-column-width '100%'`（注意带引号的百分号写法；裸数字会被当像素） |
 
+### 7.11 Fcitx5 只能打英文
+
+在新输入框里轻按左 Shift 无法启用中文，但按 `Ctrl+空格` 可以时，先检查 Fcitx5 的切换键。左 Shift 若仅在 `AltTriggerKeys` 里，只能临时切出拼音并切回来。要让它从初始英文状态也能切到拼音，应放进 `TriggerKeys`。
+
+先备份 `~/.config/fcitx5/config`，再按下面的配置更新对应热键，保留其他设置。本机 Fcitx5 5.1.19 未识别旧的 `TriggerKeys0` 和 `TriggerKeys1` 写法。
+
+```ini
+[Hotkey]
+AltTriggerKeys=
+
+[Hotkey/TriggerKeys]
+0=Control+Shift+space
+1=Shift_L
+2=Control+space
+3=Zenkaku_Hankaku
+4=Hangul
+```
+
+保存后执行 `fcitx5-remote -r`。新开一个英文输入框，轻按左 Shift，输入 `nihao` 后按空格应得到“你好”。再次轻按左 Shift 应能输入英文。若应用拦截 `Ctrl+空格`，可用 `Ctrl+Shift+空格`。
+
 ### 8. 常见症状速查
 
 | 症状                  | 原因 / 解决                                                                                                   |

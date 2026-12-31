@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1340" viewBox="0 0 1080 1340">
+<defs>
+<style>text{font-family:'Noto Sans CJK SC',sans-serif;font-weight:700;font-size:31px;fill:#152c43}.h{font-size:46px}.sub{font-size:35px}.p{font-size:28px;font-weight:400;fill:#31475c}.white{fill:white}.blue{fill:#006aca}.green{fill:#08734a}.orange{fill:#ffbc57}.small{font-size:26px}</style>
+<linearGradient id="tube" x2="0" y2="1"><stop stop-color="#bc8551"/><stop offset=".3" stop-color="#efd19d"/><stop offset=".75" stop-color="#d1a468"/><stop offset="1" stop-color="#956338"/></linearGradient>
+<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#121821"/><stop offset=".45" stop-color="#303c4b"/><stop offset=".7" stop-color="#121b25"/><stop offset=".76" stop-color="#495563"/><stop offset=".82" stop-color="#141b25"/><stop offset="1" stop-color="#1c2534"/></linearGradient>
+<linearGradient id="roll" x2="0" y2="1"><stop stop-color="#171e28"/><stop offset=".35" stop-color="#576372"/><stop offset=".56" stop-color="#242f3c"/><stop offset="1" stop-color="#0b1117"/></linearGradient>
+<linearGradient id="rod" x2="0" y2="1"><stop stop-color="#718090"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#58687a"/></linearGradient>
+<linearGradient id="label" x2="0" y2="1"><stop stop-color="#cfd9de"/><stop offset=".39" stop-color="#fff"/><stop offset=".78" stop-color="#f7f8fc"/><stop offset="1" stop-color="#becbd7"/></linearGradient>
+<g id="gear">
+<rect x="0" y="0" width="49" height="226" rx="11" fill="#258943"/>
+<rect x="5" y="0" width="25" height="226" fill="#6dd251"/>
+<path d="M-2 0V225" stroke="#50b63c" stroke-width="20" stroke-dasharray="14 10"/>
+<rect x="31" y="24" width="41" height="178" rx="13" fill="#46b749"/>
+</g>
+<g id="tape"><rect width="81" height="116" rx="4" fill="#92e5ff" fill-opacity=".65" stroke="#0070bd" stroke-width="3"/><path d="M13 6V110M21 6V110" stroke="white" opacity=".75" stroke-width="4"/></g>
+<g id="up"><path d="M-12 0V-69H-35L0 -111 35 -69H12V0Z" fill="#ffbc57"/></g>
+</defs>
+<rect width="1080" height="1340" fill="#eef3f7"/>
+<text x="42" y="70" class="h">把黑色碳带卷到棕色空筒上</text>
+<text x="44" y="117" class="p">和第 3 张照片同一视角，绿色齿轮在左。先关机。</text>
+<rect x="32" y="151" width="1016" height="630" rx="26" fill="white"/>
+<text x="64" y="211" class="sub">①  带头往上拉，贴在纸筒正面</text>
+<rect x="63" y="243" width="954" height="433" rx="24" fill="#263b4b"/>
+<rect x="92" y="268" width="896" height="381" rx="21" fill="#101d29"/>
+<rect x="86" y="374" width="908" height="47" rx="17" fill="url(#rod)"/>
+<rect x="95" y="584" width="893" height="23" rx="10" fill="url(#rod)"/>
+<use xlink:href="#gear" x="135" y="284"/>
+<rect x="193" y="308" width="707" height="176" rx="15" fill="url(#tube)"/>
+<path d="M309 309L482 482M614 309L787 482" stroke="#906644" stroke-width="2" opacity=".4"/>
+<path d="M193 396H224M867 396H900" stroke="#2c3438" stroke-width="12"/>
+<rect x="243" y="411" width="607" height="239" fill="url(#ink)" stroke="#526170" stroke-width="2"/>
+<path d="M243 411H850" stroke="#ffbc57" stroke-width="5" stroke-dasharray="16 8"/>
+<text x="546" y="369" text-anchor="middle">棕色回收筒</text>
+<use xlink:href="#tape" x="290" y="352"/><use xlink:href="#tape" x="722" y="352"/>
+<use xlink:href="#up" x="334" y="610"/><use xlink:href="#up" x="764" y="610"/>
+<text x="548" y="537" text-anchor="middle" class="white sub">黑色带头</text>
+<text x="548" y="589" text-anchor="middle" class="orange">拉平、对齐</text>
+<rect x="74" y="707" width="33" height="42" rx="3" fill="#b3edff" stroke="#0070bd" stroke-width="3"/>
+<text x="129" y="740" class="blue">透明胶带</text><text x="289" y="740" class="p">左右各贴一小段，一半粘纸筒，一半粘带头。</text>
+<rect x="32" y="804" width="1016" height="237" rx="24" fill="white"/>
+<text x="64" y="865" class="sub">②  转左侧绿齿轮，把起皱的部分卷上去</text>
+<rect x="65" y="897" width="462" height="122" rx="14" fill="#192b3c"/>
+<use xlink:href="#gear" transform="translate(100 908) scale(.48 .44)"/>
+<rect x="129" y="919" width="345" height="75" rx="7" fill="url(#tube)"/>
+<rect x="150" y="918" width="304" height="101" fill="url(#ink)"/>
+<rect x="150" y="918" width="304" height="78" fill="url(#roll)"/>
+<text x="562" y="936" class="green">卷好后，筒上有黑带</text>
+<text x="562" y="984" class="p">卷到下方的碳带平整无皱。</text>
+<rect x="32" y="1064" width="1016" height="248" rx="24" fill="white"/>
+<text x="64" y="1124" class="sub">③  对照第 2 张照片，把两片挡板向中间推</text>
+<rect x="72" y="1207" width="455" height="26" rx="5" fill="#69bc45"/>
+<rect x="221" y="1158" width="157" height="122" rx="7" fill="url(#label)" stroke="#a4b2c3" stroke-width="2"/>
+<path d="M222 1194H377M222 1259H377" stroke="#d8dfe8" stroke-width="3"/>
+<path d="M204 1151V1290M395 1151V1290" stroke="#329a3c" stroke-width="15"/>
+<path d="M80 1172H144V1157L186 1181 144 1205V1190H80ZM518 1172H454V1157L412 1181 454 1205V1190H518Z" fill="#006aca"/>
+<text x="560" y="1202" class="green">白色纸卷居中</text>
+<text x="560" y="1253" class="p">挡板轻贴两边，纸卷能自由转动。</text>
+</svg>
