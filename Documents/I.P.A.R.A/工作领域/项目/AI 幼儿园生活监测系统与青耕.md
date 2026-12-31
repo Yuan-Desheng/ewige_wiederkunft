@@ -33,13 +33,13 @@ cssclasses: ai-note
 |---|---|---|
 | 查试点进度、邮件和验收资料 | `aiKindergartenSystem/` | `main` · `4757ea6` |
 | 查现有系统的采集、后台和家长端 | `aiKindergartenSystem/ai-kindergarden/` | `main` · `4fc23df0` |
-| 继续开发青耕 | `anban-daily/` | `codex/qinggeng-p08-scheduling` · `6b84520` |
+| 继续开发青耕 | `qinggeng/` | `codex/qinggeng-p08-scheduling` · `479ef48` |
 
 [系统管理后台](https://kg.jizhishida.com/admin/) · [项目介绍](https://ai.jizhishida.com/) · [[AI 幼儿园项目|早期现场记录和排查提示词]]
 
 ## 青耕从哪里开始
 
-仓库沿用旧名 `anban-daily`。根目录 README 仍显示「安伴日常」。旧版 `main` 停在 `812c510`，本机检出的重构分支多 16 个提交，包含管理后台、员工端、家庭端及杯环预约配发与换绑。
+项目名称统一为「青耕 QINGGENG」，本机从 `~/code/smart_vision/qinggeng/` 打开。历史资料中的 `anban-daily` 和「安伴日常」指向同一项目。重构分支包含管理后台、员工端、家庭端及杯环预约配发与换绑，业务代码基线为 `6b84520`，命名更新为 `479ef48`。旧版 `main` 停在 `812c510`。
 
 | 想了解的内容 | 在青耕仓库中打开 |
 |---|---|
