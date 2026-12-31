@@ -1,0 +1,32 @@
+{
+  "edges": [],
+  "nodes": [
+    {
+      "id": "note-1798683139908-4822",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/工作领域/项目/镜枢 V2 物资管理.md",
+      "x": 0,
+      "y": 0,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1798683139908-2378",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/学习领域/收集/镜枢物品管理与旧库位核对.md",
+      "x": 490,
+      "y": 0,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1798683139908-1447",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/学习领域/收集/固定资产位置树和库存库位关联的隔离验收.md",
+      "x": 980,
+      "y": 0,
+      "width": 440,
+      "height": 500
+    }
+  ]
+}
