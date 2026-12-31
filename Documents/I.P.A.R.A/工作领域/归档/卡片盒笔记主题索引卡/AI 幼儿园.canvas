@@ -1,0 +1,23 @@
+{
+  "edges": [],
+  "nodes": [
+    {
+      "id": "note-1798682805418-1418",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/工作领域/项目/AI 幼儿园生活监测系统与青耕.md",
+      "x": 0,
+      "y": 0,
+      "width": 440,
+      "height": 500
+    },
+    {
+      "id": "note-1798682805418-5733",
+      "type": "file",
+      "file": "Documents/I.P.A.R.A/工作领域/项目/AI 幼儿园项目.md",
+      "x": 490,
+      "y": 0,
+      "width": 440,
+      "height": 500
+    }
+  ]
+}
