@@ -22,7 +22,28 @@ cssclasses:
 [[笔记抬头模块]]
 ```
 
-关联 [[AI 幼儿园项目]]、[[机智视达办公网络拓扑（现状与改造方案）]] 和 [[NAS SMB 网络磁盘挂载]]。TK-SEA 双账号权限和公司远端最近核对于 2026-12-14。公司 Gitea 连通性最近核对于 2026-12-15（AI First 仓库）。
+关联 [[AI 幼儿园项目]]、[[机智视达办公网络拓扑（现状与改造方案）]] 和 [[NAS SMB 网络磁盘挂载]]。TK-SEA 双账号权限和公司远端最近核对于 2026-12-14。248 上的公司 Git 最近核对于 2026-12-31，见下方实测。早期认证失败记录仅代表当时状态。
+
+### 248 仓库所有者的公司 Git 直连（2026-12-31）
+
+**结论**　以 macOS 用户 `yuandesheng` 运行 Git 时，[[镜枢 V2 物资管理]] 已能直接拉取、推送公司 Gitea 工作分支，无需先传离线包。共享目录的当前桌面用户为 `cuizhanwei`，本次未切换到该账号实测，也没有更改该账号的配置。
+
+- **原因**　共享仓库的 `core.sshCommand` 引用当前用户家目录下的专用密钥。两个 macOS 账号的家目录不同。仓库所有者原先缺少该文件，默认身份也未获接受。修改 Git 提交署名或目录权限无法补齐 SSH 身份。
+- **处理**　在仓库所有者账号下新建独立 Ed25519 密钥，仅向本人 Gitea 账号登记公钥。原 SSH 配置已备份，新增的匹配规则仅在公司 Git 主机、Git 服务账号和指定 SSH 端口三项同时相符时选择专用身份，保持严格主机指纹校验。没有从其他账号或机器复制私钥。
+- **验证**　不使用 SSH 代理时，服务器回显账号正确。AI First 实际拉取两个物资分支，第四轮任务书在 `d7bb76e`。用已有提交创建临时远端工作分支，回读 SHA 一致后删除并确认清理。未切换原工作区或改动业务分支。机器人和 TK-SEA 主仓库各自的远端 HEAD 读取通过，仅镜枢做了写验证。
+
+在 Codex 当前终端核对运行身份和项目目录。下面的命令不切换分支，最后两行显示的完整提交号应相同。
+
+```bash
+id -un
+cd /Users/yuandesheng/code/aifirst-enterprise
+git status --short --branch
+git config --show-origin --get core.sshCommand
+branch=codex/aifirst-materials-qa4-1231
+GIT_TERMINAL_PROMPT=0 git fetch --no-tags origin "refs/heads/$branch:refs/remotes/origin/$branch"
+git rev-parse "refs/remotes/origin/$branch"
+git ls-remote --exit-code origin "refs/heads/$branch"
+```
 
 ### 新开发机的 Git 身份核验（2026-12-16）
 
@@ -34,7 +55,7 @@ cssclasses:
 
 - 248 上的 TK-SEA 主仓库为 `/Users/yuandesheng/code/tk-sea-seller`。所有者为 `yuandesheng`，桌面账号 `cuizhanwei` 可直接进入并读写。日常开发可在当前桌面完成。
 - 原 `/Users/cuizhanwei/code/yuandesheng` 已于 2026-11-25 从原路径移出，归档在 `/Users/cuizhanwei/code/.archive/2026-11-25/yuandesheng`。归档包含幼儿园资料库、内层应用库和机器人库。移动后已核对幼儿园资料库仍在 `174e828`，机器人库仍在 `5d84ec6`。
-- 机器人项目在 `/Users/yuandesheng/code/openRobotWholeMachine`，使用 macOS 的 `yuandesheng` 账号打开。它与 TK-SEA 是同级的独立仓库。2026-11-25 通过 Git bundle 对齐到 [Gitea](http://192.168.66.170:39979/yuandesheng/openRobotWholeMachine) 的 `master`（`5d84ec6`），工作区干净，`origin` 指向 Gitea，提交署名为 `yuandesheng <yuandesheng@jizhishida.com>`。该 macOS 账号直连此 Gitea 仓库时仍提示 `Permission denied (publickey)`，配置可用的 Gitea SSH 身份后才能直接拉取或推送。
+- 机器人项目在 `/Users/yuandesheng/code/openRobotWholeMachine`，使用 macOS 的 `yuandesheng` 账号打开。它与 TK-SEA 是同级的独立仓库。2026-11-25 通过 Git bundle 对齐到 [Gitea](http://192.168.66.170:39979/yuandesheng/openRobotWholeMachine) 的 `master`（`5d84ec6`），工作区干净，`origin` 指向 Gitea，提交署名为 `yuandesheng <yuandesheng@jizhishida.com>`。当时的公钥认证未通过。2026-12-31 已在该 macOS 账号下验证远端读取。
 
 ### TK-SEA 双账号与公司远端（2026-12-14）
 
@@ -58,7 +79,7 @@ git -C "$repo" rev-list --left-right --count master...origin/master
 ### AI First 固定资产开发（2026-12-15）
 
 - 在 Mac 的 Codex 中打开 `/Users/yuandesheng/code/aifirst-enterprise`，与 TK-SEA 和机器人项目同级。项目与 Git 元数据属于 `yuandesheng`。开发资料和《第一期开发提示词.md》在同级的 `aifirst-enterprise-notes/`。原检出和原资料保存在 `/Users/cuizhanwei/code/.archive/2026-12-15/ai-first-relocation/`。
-- 本次从 `origin/main` 的 `cac41ff` 接续 `codex/fixed-assets-sandbox`，三个初稿仍未提交。仓库内单独配置提交署名。桌面账号通过项目目录的继承 ACL 和仅限该仓库的 Git 信任设置工作，用其已有的专用 SSH 身份验证了远端拉取。仓库所有者账号直接连接 Gitea 的公钥认证未通过，未迁移私钥或测试推送。
+- 本次从 `origin/main` 的 `cac41ff` 接续 `codex/fixed-assets-sandbox`，三个初稿仍未提交。仓库内单独配置提交署名。桌面账号通过项目目录的继承 ACL 和仅限该仓库的 Git 信任设置工作，用其已有的专用 SSH 身份验证了远端拉取。12 月 15 日仓库所有者的 SSH 认证未通过。12 月 31 日已配置独立身份并完成实际拉取和临时分支推送。
 - 在新路径重建 Python 3.12 环境，安装依赖时使用 `uv pip install --link-mode copy` 让新文件继承目录权限。两个账号各完成 227 项回归。切换账号运行测试时检查 `test_s81_mainline.py` 的四个固定临时日志文件，前一账号的私有文件可能导致权限错误。仅归档确认来自本次测试的日志。
 
 ### 公司 Gitea 地址与同步故障（2026-12-09 至 10）
