@@ -45,6 +45,12 @@ git rev-parse "refs/remotes/origin/$branch"
 git ls-remote --exit-code origin "refs/heads/$branch"
 ```
 
+### 248 当前桌面 Codex 的复核（2026-12-31）
+
+已核对控制台和 Codex 进程的 macOS 账号为 `cuizhanwei`。从另一台机器登录该账号的公钥认证未通过，无法据此判定它连接 Gitea 的结果。仓库所有者的成功记录也不能代替桌面实测。
+
+在当前桌面的终端执行 `bash /Users/Shared/ai-first-verify-git-248.sh`。脚本核对账号及镜枢远端、拉取第四轮验收分支，使用已有提交创建临时分支，核对远端 SHA 后按指定 SHA 删除。待记录 FETCH、PUSH、CLEAN 三步结果。未变更桌面账号的 SSH 配置。
+
 ### 新开发机的 Git 身份核验（2026-12-16）
 
 - 新 Mac 的系统登录名与 Git 账号可以不同。先备份用户 Git 配置、SSH 配置和项目本地配置，再复用本机已登记的个人专用密钥，无需从别的机器迁移私钥。
