@@ -1,0 +1,19 @@
+﻿方法一  手动安装（与方法二任选其一）
+先按指南第 1 页解压到 C:\ChatGPT，复制下方三行，在管理员 Windows PowerShell 中运行。
+
+$pkg = 'C:\ChatGPT\ChatGPT.msix'
+$lic = 'C:\ChatGPT\ChatGPT-License.xml'
+Add-AppxProvisionedPackage -Online -PackagePath $pkg -LicensePath $lic -Regions all
+
+─────────────────────────────
+
+方法二  WorkBuddy 代装
+把压缩包保存到桌面或下载文件夹。只需复制下面从“请用”到文末的内容，发给 WorkBuddy。
+
+请用我收到的 ChatGPT-x64-Offline.zip 安装 Windows 版 ChatGPT。先检查是否已安装。若已能正常打开，请告诉我入口，避免重复安装。
+检查电脑是否为 x64 系统。在“下载”或桌面找到压缩包，找不到或有多份就问我具体路径。解压到新的空文件夹，核对 ChatGPT.msix 的架构、发布者和签名，并确认同一目录有 ChatGPT-License.xml。检查失败请停止。
+检查通过后，等我确认授权。请以管理员身份打开 Windows PowerShell，先切换到包含上述两个文件的解压目录，再运行下面三行命令。若没有权限，请告诉我解压路径。不要改动网络或安全设置，不要重启或注销。
+$pkg = '.\ChatGPT.msix'
+$lic = '.\ChatGPT-License.xml'
+Add-AppxProvisionedPackage -Online -PackagePath $pkg -LicensePath $lic -Regions all
+完成后检查开始菜单，用普通用户身份打开 ChatGPT，留给我本人登录。若失败，请说明出错步骤、错误码和下一步。不要索取密码或验证码。
