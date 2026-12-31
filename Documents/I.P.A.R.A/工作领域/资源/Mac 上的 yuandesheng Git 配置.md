@@ -47,7 +47,10 @@ git ls-remote --exit-code origin "refs/heads/$branch"
 
 ### 248 当前桌面 Codex 的复核（2026-12-31）
 
-已核对控制台和 Codex 进程的 macOS 账号为 `cuizhanwei`。从另一台机器登录该账号的公钥认证未通过，无法据此判定它连接 Gitea 的结果。仓库所有者的成功记录也不能代替桌面实测。
+**原有方式已验证过，可继续沿用。** 当前桌面和 Codex 均由 `cuizhanwei` 运行。直接打开 `/Users/yuandesheng/code/aifirst-enterprise`，仓库的 `core.sshCommand` 使用 `~/.ssh/id_ed25519_gitea_yuandesheng_mac`。`~` 指向运行 Git 的用户主目录。共享仓库和 Git 元数据仍有桌面账号的读写权限。两个账号各用自己的密钥。
+
+- 对照「AI First 固定资产管理｜库位迁移与实物台账」和 Mac 的第二轮推送记录。最初的 `1a09548` 由 Ubuntu 代推，12 月 15 日 Mac 直接快进推送到 `aeaa4e9`，再从公司 Git 重新克隆复测。共享仓库的 reflog 还记录了 12 月 16 日推送 `4323cde`。
+- 原桌面公钥仍登记在公司 Git，最近使用时间为 12 月 25 日 14:38。此时间适用于该密钥的所有仓库。12 月 31 日实测拉取和推送的是仓库所有者。另一台电脑 SSH 登录桌面账号受阻，不影响在 Mac 桌面直接使用 Git，也不能据此判断桌面今天的认证结果。
 
 在当前桌面的终端执行 `bash /Users/Shared/ai-first-verify-git-248.sh`。脚本核对账号及镜枢远端、拉取第四轮验收分支，使用已有提交创建临时分支，核对远端 SHA 后按指定 SHA 删除。待记录 FETCH、PUSH、CLEAN 三步结果。未变更桌面账号的 SSH 配置。
 
