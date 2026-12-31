@@ -33,13 +33,15 @@ cssclasses: ai-note
 |---|---|---|
 | 查试点进度、邮件和验收资料 | `aiKindergartenSystem/` | `main` · `4757ea6` |
 | 查现有系统的采集、后台和家长端 | `aiKindergartenSystem/ai-kindergarden/` | `main` · `4fc23df0` |
-| 继续开发青耕 | `qinggeng/` | `codex/qinggeng-p08-scheduling` · `479ef48` |
+| 继续开发青耕 | `qinggeng/` | `main` · `7edc74e` |
 
 [系统管理后台](https://kg.jizhishida.com/admin/) · [项目介绍](https://ai.jizhishida.com/) · [[AI 幼儿园项目|早期现场记录和排查提示词]]
 
 ## 青耕从哪里开始
 
-Gitea 私有仓库已更名为 `yuandesheng/qinggeng`。本机从 `~/code/smart_vision/qinggeng/` 打开。历史资料中的 `anban-daily` 和「安伴日常」指向同一项目。重构分支包含管理后台、员工端、家庭端及杯环预约配发与换绑，业务代码基线为 `6b84520`，命名更新为 `479ef48`。默认分支 `main` 仍为历史版本 `812c510`。查看青耕请选上表中的重构分支。
+Gitea 私有仓库已更名为 `yuandesheng/qinggeng`。本机从 `~/code/smart_vision/qinggeng/` 打开。历史资料中的 `anban-daily` 和「安伴日常」指向同一项目。重构分支包含管理后台、员工端、家庭端及杯环预约配发与换绑，业务代码基线为 `6b84520`，命名更新为 `479ef48`。2026-12-31 已将重构分支快进合入 `main`，直接打开主干即可查看青耕。旧主干 `812c510` 保留在标签 `archive/anban-daily-20261201`。
+
+本次隔离回归通过前端 29 项、后端 139 项、工具自测 8 项及浏览器测试 19 项。数据库恢复后 45 张表摘要一致。复跑方法见 `docs/青耕主干合并验证.md`。现场系统未切换。
 
 | 想了解的内容 | 在青耕仓库中打开 |
 |---|---|
